@@ -65,8 +65,8 @@ METRO_STATIONS = [
     "aliases": [
       "عدلي",
       "عدلي منصور",
-      "عدلى",
-      "منصور"
+      "منصور",
+      "عدلى"
     ]
   },
   {
@@ -86,8 +86,8 @@ METRO_STATIONS = [
     "order": 3,
     "pos": 2,
     "aliases": [
-      "عمر",
       "عمر بن الخطاب",
+      "عمر",
       "ابن الخطاب"
     ]
   },
@@ -108,9 +108,9 @@ METRO_STATIONS = [
     "order": 5,
     "pos": 4,
     "aliases": [
-      "بركات",
       "هشام بركات",
-      "هشام"
+      "هشام",
+      "بركات"
     ]
   },
   {
@@ -120,8 +120,8 @@ METRO_STATIONS = [
     "order": 6,
     "pos": 5,
     "aliases": [
-      "النزهه",
-      "النزهة"
+      "النزهة",
+      "النزهه"
     ]
   },
   {
@@ -132,8 +132,8 @@ METRO_STATIONS = [
     "pos": 6,
     "aliases": [
       "نادي الشمس",
-      "الشمس",
-      "نادى الشمس"
+      "نادى الشمس",
+      "الشمس"
     ]
   },
   {
@@ -144,8 +144,8 @@ METRO_STATIONS = [
     "pos": 7,
     "aliases": [
       "المسكن",
-      "ألف مسكن",
-      "الف مسكن"
+      "الف مسكن",
+      "ألف مسكن"
     ]
   },
   {
@@ -155,9 +155,9 @@ METRO_STATIONS = [
     "order": 9,
     "pos": 8,
     "aliases": [
+      "هليوبوليس",
       "هليوبولس",
-      "ميدان هليوبوليس",
-      "هليوبوليس"
+      "ميدان هليوبوليس"
     ]
   },
   {
@@ -177,8 +177,8 @@ METRO_STATIONS = [
     "order": 11,
     "pos": 10,
     "aliases": [
-      "الأهرام",
-      "الاهرام"
+      "الاهرام",
+      "الأهرام"
     ]
   },
   {
@@ -188,9 +188,9 @@ METRO_STATIONS = [
     "order": 12,
     "pos": 11,
     "aliases": [
+      "كليه البنات",
       "بنات",
-      "كلية البنات",
-      "كليه البنات"
+      "كلية البنات"
     ]
   },
   {
@@ -235,8 +235,8 @@ METRO_STATIONS = [
     "pos": 15,
     "aliases": [
       "عبده",
-      "عبده باشا",
-      "باشا"
+      "باشا",
+      "عبده باشا"
     ]
   },
   {
@@ -256,9 +256,9 @@ METRO_STATIONS = [
     "order": 18,
     "pos": 17,
     "aliases": [
-      "باب الشعرية",
       "الشعرية",
-      "باب الشعريه"
+      "باب الشعريه",
+      "باب الشعرية"
     ]
   },
   {
@@ -282,10 +282,10 @@ METRO_STATIONS = [
     "pos": 19,
     "aliases": [
       "جمال عبد الناصر",
+      "ناصر",
       "عبد الناصر",
-      "جمال عبدالناصر",
       "عبدالناصر",
-      "ناصر"
+      "جمال عبدالناصر"
     ]
   },
   {
@@ -305,10 +305,10 @@ METRO_STATIONS = [
     "order": 22,
     "pos": 21,
     "aliases": [
-      "الزمالك",
-      "صفاء حجازي (الزمالك)",
       "زمالك",
       "صفاء حجازي",
+      "الزمالك",
+      "صفاء حجازي (الزمالك)",
       "صفاء"
     ]
   },
@@ -362,9 +362,9 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 26,
     "aliases": [
+      "القومية العربية",
       "القومية",
-      "القوميه",
-      "القومية العربية"
+      "القوميه"
     ]
   },
   {
@@ -375,9 +375,9 @@ METRO_STATIONS = [
     "interchange": "الأتوبيس الترددي BRT",
     "pos": 27,
     "aliases": [
+      "الدائري",
       "الدائرى",
-      "الطريق الدائري",
-      "الدائري"
+      "الطريق الدائري"
     ]
   },
   {
@@ -387,9 +387,9 @@ METRO_STATIONS = [
     "order": 29,
     "pos": 28,
     "aliases": [
-      "روض الفرج",
+      "الفرّاج",
       "محور روض الفرج",
-      "الفرّاج"
+      "روض الفرج"
     ]
   },
   {
@@ -421,10 +421,10 @@ METRO_STATIONS = [
     "order": 26,
     "pos": 33,
     "aliases": [
-      "جامعة الدول العربية",
-      "جامعه الدول",
       "جامعة الدول",
-      "الدول"
+      "الدول",
+      "جامعه الدول",
+      "جامعة الدول العربية"
     ]
   },
   {
@@ -446,8 +446,8 @@ METRO_STATIONS = [
     "interchange": "الخط الثاني للمترو",
     "pos": 35,
     "aliases": [
-      "جامعة القاهرة",
       "الجامعة",
+      "جامعة القاهرة",
       "جامعه القاهره"
     ]
   }
@@ -537,24 +537,44 @@ def render_trip_card_image(title, subtitle, lines, output_path):
     try:
         import pymupdf
         doc = pymupdf.open()
-        h_box = max(400, 180 + len(lines) * 90)
-        page = doc.new_page(width=500, height=h_box)
-        page.draw_rect(pymupdf.Rect(0, 0, 500, h_box), color=(1, 1, 1), fill=(1, 1, 1))
-        page.draw_rect(pymupdf.Rect(6, 6, 494, h_box - 6), color=(0.88, 0.91, 0.94), width=1.5)
+        width = 760
+        h_box = max(500, 215 + len(lines) * 74)
+        page = doc.new_page(width=width, height=h_box)
 
-        boxes_html = "".join([f'<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; margin-bottom: 12px; font-size: 13.5px; color: #0f172a; line-height: 1.6;">{line}</div>' for line in lines])
+        # Deep sleek dark navy background matching website
+        page.draw_rect(pymupdf.Rect(0, 0, width, h_box), color=(0.04, 0.07, 0.14), fill=(0.04, 0.07, 0.14))
+        # Outer glowing emerald/teal border
+        page.draw_rect(pymupdf.Rect(10, 10, width - 10, h_box - 10), color=(0.06, 0.73, 0.51), width=2.2)
+        # Subtle darker header bar behind centered title
+        page.draw_rect(pymupdf.Rect(12, 12, width - 12, 124), color=(0.07, 0.13, 0.24), fill=(0.07, 0.13, 0.24))
+
+        accent_colors = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#2dd4bf"]
+        boxes = []
+        for idx, line in enumerate(lines):
+            acc = accent_colors[idx % len(accent_colors)]
+            boxes.append(
+                f'<div style="background: #111827; border: 1.5px solid #334155; border-right: 6px solid {acc}; '
+                f'border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; '
+                f'font-size: 18px; font-weight: bold; color: #f8fafc; line-height: 1.55; '
+                f'text-align: right; direction: rtl;">{line}</div>'
+            )
+        boxes_html = "".join(boxes)
+
         html_content = f"""
-        <div style="font-family: sans-serif; direction: rtl; text-align: right; color: #0f172a; padding: 22px;">
-          <h2 style="color: #0f766e; margin: 0 0 6px 0; font-size: 20px;">{title}</h2>
-          <p style="color: #64748b; margin: 0 0 16px 0; font-size: 13.5px;">{subtitle}</p>
-          <hr style="border: none; border-top: 1px solid #e2e8f0; margin-bottom: 16px;" />
+        <div style="font-family: sans-serif; direction: rtl; color: #f8fafc; padding: 16px 26px;">
+          <div style="text-align: center; padding: 6px 0 16px 0; border-bottom: 1.5px solid #1e293b; margin-bottom: 18px;">
+            <div style="color: #34d399; font-size: 28px; font-weight: bold; margin: 0 0 8px 0; text-align: center;">{title}</div>
+            <div style="color: #e2e8f0; font-size: 19px; font-weight: bold; margin: 0; text-align: center;">{subtitle}</div>
+          </div>
           {boxes_html}
-          <div style="text-align: center; margin-top: 20px; color: #059669; font-weight: bold; font-size: 12px;">
-            سيرفر RATP Dev الرسمي • قطار العاصمة ومترو الخط الثالث الأخضر
+          <div style="text-align: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #1e293b;">
+            <span style="color: #34d399; font-weight: bold; font-size: 14px;">شبكة النقل الذكية • قطار العاصمة ومترو الخط الثالث الأخضر</span>
+            <br/>
+            <span style="color: #94a3b8; font-size: 12.5px; font-family: monospace;">capitaltrain.tafawuq-edu.site</span>
           </div>
         </div>
         """
-        page.insert_htmlbox(pymupdf.Rect(14, 14, 486, h_box - 14), html_content)
+        page.insert_htmlbox(pymupdf.Rect(16, 16, width - 16, h_box - 16), html_content)
         pix = page.get_pixmap(dpi=150)
         pix.save(output_path)
         doc.close()
@@ -1835,8 +1855,10 @@ def main():
                             )
                             send_ok = send_photo(chat_id, img_path, caption=caption, reply_markup={
                                 "inline_keyboard": [
-                                    [{"text": "🔄 رحلة جديدة", "callback_data": f"choose_net:{network}"}],
-                                    [{"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}]
+                                    [{"text": "📲 مشاركة واتساب", "url": f"https://api.whatsapp.com/send?text={urllib.parse.quote(re.sub(r'<[^>]+>', '', caption) + chr(10) + WEB_URL)}"},
+                                     {"text": "📤 مشاركة تليجرام", "url": f"https://t.me/share/url?url={urllib.parse.quote(WEB_URL)}&text={urllib.parse.quote(re.sub(r'<[^>]+>', '', caption))}"}],
+                                    [{"text": "🔄 رحلة جديدة", "callback_data": f"choose_net:{network}"},
+                                     {"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}]
                                 ]
                             })
                             try:

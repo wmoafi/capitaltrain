@@ -2614,6 +2614,130 @@
       });
     };
 
+// Preset Modal Setup
+    const modalPreset = document.getElementById('modal-preset');
+    const btnOpenModalPreset = document.getElementById('btn-open-modal-preset');
+    const btnCloseModal = document.getElementById('btn-close-modal');
+    const btnCancelModal = document.getElementById('btn-cancel-modal');
+    const btnSavePresetConfirm = document.getElementById('btn-save-preset-confirm');
+    const presetTitleInput = document.getElementById('preset-title-input');
+    const iconPickerGrid = document.getElementById('icon-picker-grid');
+    const modalStationName = document.getElementById('modal-station-name');
+    const modalDirectionName = document.getElementById('modal-direction-name');
+    const modalTimeName = document.getElementById('modal-time-name');
+
+    const PRESET_ICONS = [
+      { emoji: "💼", label: "الذهاب للعمل" },
+      { emoji: "🏠", label: "العودة للبيت" },
+      { emoji: "🌅", label: "صباحي" },
+      { emoji: "🌇", label: "مسائي" },
+      { emoji: "🎓", label: "جامعة / دراسة" },
+      { emoji: "🏋️", label: "تمرين / رياضة" },
+      { emoji: "🛍️", label: "تسوق" },
+      { emoji: "✈️", label: "مطار / سفر" },
+      { emoji: "🎨", label: "ثقافة وفنون" },
+      { emoji: "💡", label: "معرفة" },
+      { emoji: "🚇", label: "مترو" },
+      { emoji: "🚄", label: "قطار سريع" }
+    ];
+    let selectedIcon = "💼";
+
+    function renderIconPicker() {
+      iconPickerGrid.innerHTML = '';
+      PRESET_ICONS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        const isSel = item.emoji === selectedIcon;
+        btn.className = `p-2 text-xl rounded-xl border flex items-center justify-center transition ${
+          isSel 
+            ? 'bg-teal-50 dark:bg-teal-950/60 border-teal-500 scale-110 shadow-xs' 
+            : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-slate-400'
+        }`;
+        btn.innerHTML = item.emoji;
+        btn.title = item.label;
+        btn.onclick = () => {
+          selectedIcon = item.emoji;
+          renderIconPicker();
+        };
+        iconPickerGrid.appendChild(btn);
+      });
+    }
+
+    btnOpenModalPreset.addEventListener('click', () => {
+      const stName = selectStation.options[selectStation.selectedIndex].text;
+      const destName = selectDestStation.options[selectDestStation.selectedIndex].text;
+      const { dir, dirLabel } = updateDirectionUI();
+      const timeVal = inputTime.value || "08:00";
+
+      modalStationName.textContent = stName;
+      modalDirectionName.textContent = `${destName} (${dirLabel})`;
+      modalTimeName.textContent = convert24to12(timeVal);
+
+      presetTitleInput.value = `من ${stName.split('[')[0].trim()} إلى ${destName.split('[')[0].trim()}`;
+      renderIconPicker();
+      modalPreset.classList.remove('hidden');
+    });
+
+    function closeModal() {
+      modalPreset.classList.add('hidden');
+    }
+    btnCloseModal.addEventListener('click', closeModal);
+    btnCancelModal.addEventListener('click', closeModal);
+
+    btnSavePresetConfirm.addEventListener('click', () => {
+      const title = presetTitleInput.value.trim() || "رحلتي";
+      const stName = selectStation.options[selectStation.selectedIndex].text.split('[')[0].trim();
+      const destName = selectDestStation.options[selectDestStation.selectedIndex].text.split('[')[0].trim();
+      const { dir, dirLabel } = updateDirectionUI();
+      const timeVal = inputTime.value || "08:00";
+      const time12 = convert24to12(timeVal);
+
+      const newPreset = {
+        id: 'p_' + Date.now(),
+        icon: selectedIcon,
+        title: title,
+        stationId: selectStation.value,
+        destStationId: selectDestStation.value,
+        time: timeVal,
+        label: `${stName} ⬅️ ${destName} (${time12})`
+      };
+
+      const presets = getSavedPresets();
+      presets.push(newPreset);
+      localStorage.setItem(getPresetsStorageKey(), JSON.stringify(presets));
+      renderPresets();
+      closeModal();
+    });
+
+    // Event Listeners
+    selectStation.addEventListener('change', () => {
+      updateDirectionUI();
+      fetchDepartures();
+    });
+    selectDestStation.addEventListener('change', () => {
+      updateDirectionUI();
+      fetchDepartures();
+    });
+    inputTime.addEventListener('change', fetchDepartures);
+    btnUseNow.addEventListener('click', () => {
+      setCurrentTime();
+      fetchDepartures();
+    });
+    btnPinPrefs.addEventListener('click', savePreferences);
+    btnRefresh.addEventListener('click', fetchDepartures);
+
+    calcStart.addEventListener('change', calculateTrip);
+    calcEnd.addEventListener('change', calculateTrip);
+
+    // Calculation triggers ONLY via btnCalcTransfer to prevent server overload and allow calm selection
+    btnCalcTransfer.addEventListener('click', calculateSmartTransfer);
+
+    // Initial Execution
+    switchNetworkMode(currentMode);
+    populateTransferDropdowns();
+    calculateSmartTransfer();
+  
+
     // -------------------------------------------------------------
     // UNIFIED 4-LINE NETWORK PLANNER (LRT + Metro Lines 1, 2, 3)
     // -------------------------------------------------------------
@@ -2685,37 +2809,37 @@
         }
 
         const warningsHtml = (data.warnings || []).map(w =>
-          `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">${w}</div>`
+          `<div class="p-2.5 rounded-xl bg-amber-950/60 border border-amber-500/40 text-amber-200 text-xs font-bold">${w}</div>`
         ).join('');
 
         const legsHtml = (data.legs || []).map(leg => {
           const exactBadge = leg.schedule_source === 'official_exact'
-            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ ${leg.source_label}</span>`
-            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">ℹ️ ${leg.source_label}</span>`;
+            ? `<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">✓ ${leg.source_label}</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg text-[10px] font-bold bg-blue-950/70 text-blue-300 border border-blue-500/40">ℹ️ ${leg.source_label}</span>`;
 
           const txHtml = leg.transfer_at
-            ? `<div class="my-2 mr-4 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-2">
-                 <span>🔄 تبديل في محطة <strong>${leg.transfer_at}</strong> إلى <strong>${leg.transfer_to_line_name}</strong> (مشي وتبديل ~${leg.transfer_after_mins} د)</span>
+            ? `<div class="my-2 mr-4 px-3 py-1.5 rounded-xl bg-amber-950/50 border border-amber-500/30 text-amber-200 text-xs font-bold flex items-center gap-2">
+                 <span>🔄 تبديل في محطة <strong class="text-white">${leg.transfer_at}</strong> إلى <strong class="text-amber-300">${leg.transfer_to_line_name}</strong> (مشي وتبديل ~${leg.transfer_after_mins} د)</span>
                </div>`
             : '';
 
           return `
-            <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200 shadow-2xs" style="border-right: 5px solid ${leg.line_color};">
+            <div class="rounded-2xl p-4 bg-slate-800/80 border border-slate-700/80 shadow-md" style="border-right: 5px solid ${leg.line_color};">
               <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                <div class="flex items-center gap-2 font-black text-sm text-slate-900">
+                <div class="flex items-center gap-2 font-black text-sm text-white">
                   <span>${leg.line_icon}</span>
                   <span>${leg.step}. ${leg.line_short}</span>
-                  <span class="text-xs font-bold text-slate-500">(${leg.direction_label})</span>
+                  <span class="text-xs font-bold text-slate-400">(${leg.direction_label})</span>
                 </div>
                 ${exactBadge}
               </div>
-              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-700 mt-2 pt-2 border-t border-slate-200">
-                <div><span class="text-slate-500 block">🟢 القيام من <strong>${leg.from_name}</strong></span><span class="font-mono font-black text-base text-sky-700">${leg.dep_time}</span></div>
-                <div><span class="text-slate-500 block">🔴 الوصول إلى <strong>${leg.to_name}</strong></span><span class="font-mono font-black text-base text-emerald-700">${leg.arr_time}</span></div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-200 mt-2 pt-2 border-t border-slate-700/70">
+                <div><span class="text-slate-400 block">🟢 القيام من <strong class="text-white">${leg.from_name}</strong></span><span class="font-mono font-black text-lg text-sky-300">${leg.dep_time}</span></div>
+                <div><span class="text-slate-400 block">🔴 الوصول إلى <strong class="text-white">${leg.to_name}</strong></span><span class="font-mono font-black text-lg text-emerald-300">${leg.arr_time}</span></div>
                 <div class="flex flex-col justify-center">
-                  <span>⏱️ زمن المرحلة: <strong>${leg.ride_mins} دقيقة</strong></span>
-                  <span>🚉 عدد المحطات: <strong>${leg.stop_count} محطة</strong></span>
-                  ${leg.next_dep_time ? `<span class="text-[11px] text-slate-500">💡 القطار التالي: ${leg.next_dep_time}</span>` : ''}
+                  <span>⏱️ زمن المرحلة: <strong class="text-white">${leg.ride_mins} دقيقة</strong></span>
+                  <span>🚉 عدد المحطات: <strong class="text-white">${leg.stop_count} محطة</strong></span>
+                  ${leg.next_dep_time ? `<span class="text-[11px] text-amber-300/90 mt-0.5">💡 القطار التالي: ${leg.next_dep_time}</span>` : ''}
                 </div>
               </div>
             </div>
@@ -2728,35 +2852,35 @@
         if (data.fare.metro_egp > 0) fareParts.push(`تذكرة المترو الموحدة: ${data.fare.metro_egp} ج`);
 
         u4Result.innerHTML = `
-          <div dir="rtl" class="rounded-3xl p-4 sm:p-5 bg-white border-2 border-slate-200 shadow-lg text-slate-900 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
-              <div class="text-sm font-black">
-                مسارك من <span class="text-indigo-700">${data.origin_name}</span> إلى <span class="text-emerald-700">${data.dest_name}</span>
+          <div dir="rtl" class="rounded-3xl p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 border border-slate-700/80 shadow-xl text-slate-100 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-700/70">
+              <div class="text-sm sm:text-base font-black text-white">
+                مسارك من <span class="text-sky-300">${data.origin_name}</span> إلى <span class="text-emerald-300">${data.dest_name}</span>
               </div>
-              <div class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
-                الوصول المتوقع: <span class="font-mono font-black">${data.final_arrival}</span>
+              <div class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">
+                الوصول المتوقع: <span class="font-mono font-black text-white">${data.final_arrival}</span>
               </div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
-                <span class="block text-[10px] font-bold text-amber-800">إجمالي الزمن</span>
-                <span class="font-mono font-black text-base text-amber-950">${data.total_mins} د</span>
+              <div class="p-2.5 rounded-xl bg-amber-950/50 border border-amber-500/30">
+                <span class="block text-[10px] font-bold text-amber-300">إجمالي الزمن</span>
+                <span class="font-mono font-black text-base text-amber-200">${data.total_mins} د</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
-                <span class="block text-[10px] font-bold text-sky-800">إجمالي المحطات</span>
-                <span class="font-mono font-black text-base text-sky-950">${data.total_stops}</span>
+              <div class="p-2.5 rounded-xl bg-sky-950/50 border border-sky-500/30">
+                <span class="block text-[10px] font-bold text-sky-300">إجمالي المحطات</span>
+                <span class="font-mono font-black text-base text-sky-200">${data.total_stops}</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
-                <span class="block text-[10px] font-bold text-indigo-800">عدد التبديلات</span>
-                <span class="font-mono font-black text-base text-indigo-950">${data.transfers_count}</span>
+              <div class="p-2.5 rounded-xl bg-indigo-950/50 border border-indigo-500/30">
+                <span class="block text-[10px] font-bold text-indigo-300">عدد التبديلات</span>
+                <span class="font-mono font-black text-base text-indigo-200">${data.transfers_count}</span>
               </div>
-              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
-                <span class="block text-[10px] font-bold text-emerald-800">إجمالي التذاكر</span>
-                <span class="font-mono font-black text-base text-emerald-950">${data.fare.total_egp} ج.م</span>
+              <div class="p-2.5 rounded-xl bg-emerald-950/50 border border-emerald-500/30">
+                <span class="block text-[10px] font-bold text-emerald-300">إجمالي التذاكر</span>
+                <span class="font-mono font-black text-base text-emerald-200">${data.fare.total_egp} ج.م</span>
               </div>
             </div>
-            ${fareParts.length ? `<div class="text-[11px] font-bold text-slate-600 text-center">🎫 تفاصيل التذاكر: ${fareParts.join(' + ')}</div>` : ''}
+            ${fareParts.length ? `<div class="text-[11px] font-bold text-slate-300 text-center">🎫 تفاصيل التذاكر: ${fareParts.join(' + ')}</div>` : ''}
             ${warningsHtml}
             <div class="space-y-2">${legsHtml}</div>
           </div>
