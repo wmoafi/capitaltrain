@@ -63,9 +63,9 @@ METRO_STATIONS = [
     "interchange": "LRT + قطار السويس + السوبرجيت",
     "pos": 0,
     "aliases": [
-      "عدلي",
       "عدلي منصور",
       "منصور",
+      "عدلي",
       "عدلى"
     ]
   },
@@ -87,8 +87,8 @@ METRO_STATIONS = [
     "pos": 2,
     "aliases": [
       "عمر بن الخطاب",
-      "عمر",
-      "ابن الخطاب"
+      "ابن الخطاب",
+      "عمر"
     ]
   },
   {
@@ -108,8 +108,8 @@ METRO_STATIONS = [
     "order": 5,
     "pos": 4,
     "aliases": [
-      "هشام بركات",
       "هشام",
+      "هشام بركات",
       "بركات"
     ]
   },
@@ -131,9 +131,9 @@ METRO_STATIONS = [
     "order": 7,
     "pos": 6,
     "aliases": [
+      "الشمس",
       "نادي الشمس",
-      "نادى الشمس",
-      "الشمس"
+      "نادى الشمس"
     ]
   },
   {
@@ -143,9 +143,9 @@ METRO_STATIONS = [
     "order": 8,
     "pos": 7,
     "aliases": [
+      "ألف مسكن",
       "المسكن",
-      "الف مسكن",
-      "ألف مسكن"
+      "الف مسكن"
     ]
   },
   {
@@ -188,9 +188,9 @@ METRO_STATIONS = [
     "order": 12,
     "pos": 11,
     "aliases": [
-      "كليه البنات",
       "بنات",
-      "كلية البنات"
+      "كلية البنات",
+      "كليه البنات"
     ]
   },
   {
@@ -211,9 +211,9 @@ METRO_STATIONS = [
     "order": 14,
     "pos": 13,
     "aliases": [
+      "المعارض",
       "أرض المعارض",
-      "ارض المعارض",
-      "المعارض"
+      "ارض المعارض"
     ]
   },
   {
@@ -234,9 +234,9 @@ METRO_STATIONS = [
     "order": 16,
     "pos": 15,
     "aliases": [
-      "عبده",
+      "عبده باشا",
       "باشا",
-      "عبده باشا"
+      "عبده"
     ]
   },
   {
@@ -256,9 +256,9 @@ METRO_STATIONS = [
     "order": 18,
     "pos": 17,
     "aliases": [
+      "باب الشعرية",
       "الشعرية",
-      "باب الشعريه",
-      "باب الشعرية"
+      "باب الشعريه"
     ]
   },
   {
@@ -269,8 +269,8 @@ METRO_STATIONS = [
     "interchange": "الخط الثاني (شبرا - المنيب)",
     "pos": 18,
     "aliases": [
-      "العتبه",
-      "العتبة"
+      "العتبة",
+      "العتبه"
     ]
   },
   {
@@ -281,11 +281,11 @@ METRO_STATIONS = [
     "interchange": "الخط الأول (المرج - حلوان)",
     "pos": 19,
     "aliases": [
-      "جمال عبد الناصر",
+      "عبدالناصر",
       "ناصر",
       "عبد الناصر",
-      "عبدالناصر",
-      "جمال عبدالناصر"
+      "جمال عبدالناصر",
+      "جمال عبد الناصر"
     ]
   },
   {
@@ -305,11 +305,11 @@ METRO_STATIONS = [
     "order": 22,
     "pos": 21,
     "aliases": [
-      "زمالك",
-      "صفاء حجازي",
-      "الزمالك",
       "صفاء حجازي (الزمالك)",
-      "صفاء"
+      "صفاء حجازي",
+      "زمالك",
+      "صفاء",
+      "الزمالك"
     ]
   },
   {
@@ -341,8 +341,8 @@ METRO_STATIONS = [
     "order": 25,
     "pos": 24,
     "aliases": [
-      "إمبابة",
-      "امبابه"
+      "امبابه",
+      "إمبابة"
     ]
   },
   {
@@ -362,9 +362,9 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 26,
     "aliases": [
+      "القوميه",
       "القومية العربية",
-      "القومية",
-      "القوميه"
+      "القومية"
     ]
   },
   {
@@ -375,9 +375,9 @@ METRO_STATIONS = [
     "interchange": "الأتوبيس الترددي BRT",
     "pos": 27,
     "aliases": [
-      "الدائري",
+      "الطريق الدائري",
       "الدائرى",
-      "الطريق الدائري"
+      "الدائري"
     ]
   },
   {
@@ -387,9 +387,9 @@ METRO_STATIONS = [
     "order": 29,
     "pos": 28,
     "aliases": [
-      "الفرّاج",
+      "روض الفرج",
       "محور روض الفرج",
-      "روض الفرج"
+      "الفرّاج"
     ]
   },
   {
@@ -421,10 +421,10 @@ METRO_STATIONS = [
     "order": 26,
     "pos": 33,
     "aliases": [
-      "جامعة الدول",
-      "الدول",
       "جامعه الدول",
-      "جامعة الدول العربية"
+      "جامعة الدول",
+      "جامعة الدول العربية",
+      "الدول"
     ]
   },
   {
@@ -434,8 +434,8 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 34,
     "aliases": [
-      "بولاق",
-      "بولاق الدكرور"
+      "بولاق الدكرور",
+      "بولاق"
     ]
   },
   {
@@ -537,41 +537,44 @@ def render_trip_card_image(title, subtitle, lines, output_path):
     try:
         import pymupdf
         doc = pymupdf.open()
-        width = 760
-        h_box = max(500, 215 + len(lines) * 74)
+        width = 860
+        h_box = max(560, 240 + len(lines) * 86)
         page = doc.new_page(width=width, height=h_box)
 
         # Deep sleek dark navy background matching website
         page.draw_rect(pymupdf.Rect(0, 0, width, h_box), color=(0.04, 0.07, 0.14), fill=(0.04, 0.07, 0.14))
         # Outer glowing emerald/teal border
-        page.draw_rect(pymupdf.Rect(10, 10, width - 10, h_box - 10), color=(0.06, 0.73, 0.51), width=2.2)
+        page.draw_rect(pymupdf.Rect(10, 10, width - 10, h_box - 10), color=(0.06, 0.73, 0.51), width=2.5)
         # Subtle darker header bar behind centered title
-        page.draw_rect(pymupdf.Rect(12, 12, width - 12, 124), color=(0.07, 0.13, 0.24), fill=(0.07, 0.13, 0.24))
+        page.draw_rect(pymupdf.Rect(12, 12, width - 12, 152), color=(0.07, 0.13, 0.24), fill=(0.07, 0.13, 0.24))
 
         accent_colors = ["#38bdf8", "#34d399", "#fbbf24", "#a78bfa", "#2dd4bf"]
         boxes = []
         for idx, line in enumerate(lines):
             acc = accent_colors[idx % len(accent_colors)]
             boxes.append(
-                f'<div style="background: #111827; border: 1.5px solid #334155; border-right: 6px solid {acc}; '
-                f'border-radius: 12px; padding: 14px 18px; margin-bottom: 12px; '
-                f'font-size: 18px; font-weight: bold; color: #f8fafc; line-height: 1.55; '
-                f'text-align: right; direction: rtl;">{line}</div>'
+                f'<table style="width: 100%; border-collapse: collapse; margin-bottom: 14px;">'
+                f'<tr><td style="width: 100%; background: #111827; border: 1.5px solid #334155; border-right: 8px solid {acc}; '
+                f'padding: 16px 20px; font-size: 24px; font-weight: bold; color: #f8fafc; '
+                f'text-align: center; direction: rtl;">{line}</td></tr></table>'
             )
         boxes_html = "".join(boxes)
 
         html_content = f"""
-        <div style="font-family: sans-serif; direction: rtl; color: #f8fafc; padding: 16px 26px;">
-          <div style="text-align: center; padding: 6px 0 16px 0; border-bottom: 1.5px solid #1e293b; margin-bottom: 18px;">
-            <div style="color: #34d399; font-size: 28px; font-weight: bold; margin: 0 0 8px 0; text-align: center;">{title}</div>
-            <div style="color: #e2e8f0; font-size: 19px; font-weight: bold; margin: 0; text-align: center;">{subtitle}</div>
-          </div>
+        <div style="font-family: sans-serif; direction: rtl; color: #f8fafc; padding: 14px 24px;">
+          <table style="width: 100%; border-bottom: 1.5px solid #1e293b; margin-bottom: 18px;">
+            <tr><td style="text-align: center; padding: 8px 0 18px 0;">
+              <div style="color: #34d399; font-size: 38px; font-weight: bold; margin: 0 0 10px 0; text-align: center;">{title}</div>
+              <div style="color: #f1f5f9; font-size: 26px; font-weight: bold; margin: 0; text-align: center;">{subtitle}</div>
+            </td></tr>
+          </table>
           {boxes_html}
-          <div style="text-align: center; margin-top: 18px; padding-top: 12px; border-top: 1px solid #1e293b;">
-            <span style="color: #34d399; font-weight: bold; font-size: 14px;">شبكة النقل الذكية • قطار العاصمة ومترو الخط الثالث الأخضر</span>
-            <br/>
-            <span style="color: #94a3b8; font-size: 12.5px; font-family: monospace;">capitaltrain.tafawuq-edu.site</span>
-          </div>
+          <table style="width: 100%; border-top: 1px solid #1e293b; margin-top: 8px;">
+            <tr><td style="text-align: center; padding-top: 12px;">
+              <span style="color: #34d399; font-weight: bold; font-size: 16px;">شبكة النقل الذكية • قطار العاصمة ومترو الخط الثالث الأخضر</span><br/>
+              <span style="color: #94a3b8; font-size: 14px; font-family: monospace;">capitaltrain.tafawuq-edu.site</span>
+            </td></tr>
+          </table>
         </div>
         """
         page.insert_htmlbox(pymupdf.Rect(16, 16, width - 16, h_box - 16), html_content)

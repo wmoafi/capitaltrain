@@ -2156,31 +2156,36 @@ html_content = f'''<!DOCTYPE html>
 
     function renderBidirectionalCardUI(p) {{
       transferResultContainer.innerHTML = `
-        <div id="transfer-card-snapshot" dir="rtl" style="direction: rtl;" class="rounded-3xl p-5 sm:p-6 border-2 border-slate-200 shadow-xl bg-white text-slate-900 transition-all">
-          <!-- Header: Route on Right, Status Badge on Left in RTL -->
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200">
-            <span class="text-xs sm:text-sm font-bold text-slate-700">
-              المسار الكلي: من <strong class="text-slate-950 font-black">${{p.startTitle}}</strong> إلى <strong class="text-slate-950 font-black">${{p.destTitle}}</strong>
+        <div id="transfer-card-snapshot" dir="rtl" style="direction: rtl;" class="rounded-3xl p-5 sm:p-6 border border-slate-700/80 shadow-2xl bg-gradient-to-br from-slate-900 via-slate-900 to-slate-950 text-slate-100 transition-all">
+          <!-- Header: Route on Right, Status Badge & Close Button on Left in RTL -->
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-700/70">
+            <span class="text-xs sm:text-sm font-bold text-slate-200">
+              المسار الكلي: من <strong class="text-sky-300 font-black">${{p.startTitle}}</strong> إلى <strong class="text-emerald-300 font-black">${{p.destTitle}}</strong>
             </span>
-            <span class="text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl border ${{p.bestTrain && p.bestTrain.diff >= 4 ? 'bg-emerald-50 text-emerald-800 border-emerald-300' : (p.bestTrain && p.bestTrain.diff >= 0 ? 'bg-amber-50 text-amber-800 border-amber-300' : 'bg-rose-50 text-rose-800 border-rose-300')}} shadow-2xs">
-              ${{p.statusBadge}}
-            </span>
+            <div class="flex items-center gap-2">
+              <span class="text-xs sm:text-sm font-black px-3.5 py-1.5 rounded-xl border ${{p.statusBadge && p.statusBadge.includes('✅') ? 'bg-emerald-950/80 text-emerald-300 border-emerald-500/50' : (p.statusBadge && p.statusBadge.includes('⚠') ? 'bg-amber-950/80 text-amber-300 border-amber-500/50' : 'bg-rose-950/80 text-rose-300 border-rose-500/50')}} shadow-2xs">
+                ${{p.statusBadge}}
+              </span>
+              <button type="button" onclick="document.getElementById('transfer-result-container').innerHTML=''" title="إغلاق النتيجة" class="px-2.5 py-1.5 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-600 hover:border-rose-500 text-xs font-black transition cursor-pointer">
+                ✕ إغلاق
+              </button>
+            </div>
           </div>
 
           <!-- Live Countdown Widget -->
-          <div class="mb-3.5 bg-slate-50 border border-amber-300/80 rounded-2xl p-3 text-center">
+          <div class="mb-3.5 bg-slate-800/70 border border-amber-500/40 rounded-2xl p-3 text-center">
             <div class="flex items-center justify-center gap-2 mb-1">
-              <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span class="text-xs font-bold text-amber-900">العداد التنازلي المباشر للرحلة (محدث ثانية بثانية):</span>
+              <span class="inline-block w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              <span class="text-xs font-bold text-amber-300">العداد التنازلي المباشر للرحلة (محدث ثانية بثانية):</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2">
-              <div class="bg-white border border-slate-200 shadow-2xs rounded-xl p-2">
-                <span class="block text-xs text-slate-600 mb-0.5">⏳ متبقي على تحرك قطار البداية:</span>
-                <span id="live-trip-dep-timer" class="text-2xl font-black font-mono text-amber-700">--:--</span>
+              <div class="bg-slate-900/90 border border-slate-700 shadow-2xs rounded-xl p-2">
+                <span class="block text-xs text-slate-300 mb-0.5">⏳ متبقي على تحرك قطار البداية:</span>
+                <span id="live-trip-dep-timer" class="text-2xl font-black font-mono text-amber-400">--:--</span>
               </div>
-              <div class="bg-white border border-slate-200 shadow-2xs rounded-xl p-2">
-                <span class="block text-xs text-slate-600 mb-0.5">🏁 متبقي على وصولك لمحطتك النهائية:</span>
-                <span id="live-trip-arr-timer" class="text-2xl font-black font-mono text-emerald-700">--:--</span>
+              <div class="bg-slate-900/90 border border-slate-700 shadow-2xs rounded-xl p-2">
+                <span class="block text-xs text-slate-300 mb-0.5">🏁 متبقي على وصولك لمحطتك النهائية:</span>
+                <span id="live-trip-arr-timer" class="text-2xl font-black font-mono text-emerald-400">--:--</span>
               </div>
             </div>
           </div>
@@ -2188,106 +2193,106 @@ html_content = f'''<!DOCTYPE html>
           <!-- Timeline 4 Uniform Blocks (2x2 Horizontal RTL) -->
           <div dir="rtl" style="direction: rtl;" class="grid grid-cols-2 gap-3 my-3">
             <!-- Block 1 (Top Right in RTL) -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between shadow-2xs">
-              <span class="text-xs text-slate-600 font-bold mb-1 flex items-center gap-1">
+            <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700 flex flex-col justify-between shadow-2xs">
+              <span class="text-xs text-slate-300 font-bold mb-1 flex items-center gap-1">
                 <span>1.</span>
                 <span>${{p.startDesc}}</span>
               </span>
               <div class="my-2">
-                <div class="font-mono font-black text-2xl sm:text-3xl text-sky-700 tracking-wide">${{p.startTime12}}</div>
+                <div class="font-mono font-black text-2xl sm:text-3xl text-sky-300 tracking-wide">${{p.startTime12}}</div>
               </div>
-              <div class="text-xs font-bold text-slate-700 border-t border-slate-200 pt-2 flex flex-col">
+              <div class="text-xs font-bold text-slate-200 border-t border-slate-700 pt-2 flex flex-col">
                 <span>${{p.startTitle}}</span>
-                ${{p.platformNote ? `<span class="text-[10px] text-amber-700 font-normal mt-0.5">${{p.platformNote}}</span>` : ''}}
+                ${{p.platformNote ? `<span class="text-[10px] text-amber-300 font-normal mt-0.5">${{p.platformNote}}</span>` : ''}}
               </div>
             </div>
 
             <!-- Block 2 (Top Left in RTL) -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between shadow-2xs">
-              <span class="text-xs text-slate-600 font-bold mb-1 flex items-center gap-1">
+            <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700 flex flex-col justify-between shadow-2xs">
+              <span class="text-xs text-slate-300 font-bold mb-1 flex items-center gap-1">
                 <span>2.</span>
                 <span>الوصول لعدلي منصور</span>
               </span>
               <div class="my-2">
-                <div class="font-mono font-black text-2xl sm:text-3xl text-sky-800 tracking-wide">${{p.adlyArrivalStr}}</div>
+                <div class="font-mono font-black text-2xl sm:text-3xl text-sky-400 tracking-wide">${{p.adlyArrivalStr}}</div>
               </div>
-              <div class="text-xs font-bold text-slate-700 border-t border-slate-200 pt-2">زمن ${{p.leg1Type}}: ${{p.leg1RideMins}} دقيقة</div>
+              <div class="text-xs font-bold text-slate-200 border-t border-slate-700 pt-2">زمن ${{p.leg1Type}}: ${{p.leg1RideMins}} دقيقة</div>
             </div>
 
             <!-- Block 3 (Bottom Right in RTL) -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between shadow-2xs">
-              <span class="text-xs text-slate-600 font-bold mb-1 flex items-center gap-1">
+            <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700 flex flex-col justify-between shadow-2xs">
+              <span class="text-xs text-slate-300 font-bold mb-1 flex items-center gap-1">
                 <span>3.</span>
                 <span>حركة ${{p.leg2Type}}</span>
               </span>
               <div class="my-2">
-                <div class="font-mono font-black text-2xl sm:text-3xl text-amber-700 tracking-wide">${{p.leg2Dep12}}</div>
+                <div class="font-mono font-black text-2xl sm:text-3xl text-amber-300 tracking-wide">${{p.leg2Dep12}}</div>
               </div>
-              <div class="text-xs font-bold text-amber-800 border-t border-slate-200 pt-2">جاهز بالرصيف: ${{p.readyPlatformStr}}</div>
+              <div class="text-xs font-bold text-amber-200 border-t border-slate-700 pt-2">جاهز بالرصيف: ${{p.readyPlatformStr}}</div>
             </div>
 
             <!-- Block 4 (Bottom Left in RTL) -->
-            <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between shadow-2xs">
-              <span class="text-xs text-slate-600 font-bold mb-1 flex items-center gap-1">
+            <div class="bg-slate-800/70 rounded-2xl p-4 border border-slate-700 flex flex-col justify-between shadow-2xs">
+              <span class="text-xs text-slate-300 font-bold mb-1 flex items-center gap-1">
                 <span>4.</span>
                 <span>الوصول لوجهتك النهائية</span>
               </span>
               <div class="my-2">
-                <div class="font-mono font-black text-2xl sm:text-3xl text-emerald-700 tracking-wide">${{p.finalArrivalStr}}</div>
+                <div class="font-mono font-black text-2xl sm:text-3xl text-emerald-300 tracking-wide">${{p.finalArrivalStr}}</div>
               </div>
-              <div class="text-xs font-bold text-slate-700 border-t border-slate-200 pt-2">${{p.destTitle}} (زمن ${{p.leg2Type}}: ${{p.leg2RideMins}} د)</div>
+              <div class="text-xs font-bold text-slate-200 border-t border-slate-700 pt-2">${{p.destTitle}} (زمن ${{p.leg2Type}}: ${{p.leg2RideMins}} د)</div>
             </div>
           </div>
 
           <!-- Bottom 3 Uniform Badges (Right: Leg 1, Middle: Leg 2, Left: Total) -->
           <div dir="rtl" style="direction: rtl;" class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
-            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="p-2.5 rounded-xl bg-emerald-100 text-emerald-800 border border-emerald-300">
+            <div class="bg-emerald-950/60 border border-emerald-500/40 rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="p-2.5 rounded-xl bg-emerald-900/60 text-emerald-300 border border-emerald-500/30">
                 <i data-lucide="${{p.icon1}}" class="w-5 h-5"></i>
               </span>
               <div>
-                <div class="text-xs text-emerald-800 font-bold">${{p.stopsType1}}</div>
-                <div class="text-xl font-black text-emerald-950 font-mono mt-0.5">${{p.stopsCount1}} <span class="text-xs font-normal">محطة</span></div>
-                <div class="text-[10px] text-emerald-700 mt-0.5">${{p.stopsNote1}}</div>
+                <div class="text-xs text-emerald-300 font-bold">${{p.stopsType1}}</div>
+                <div class="text-xl font-black text-white font-mono mt-0.5">${{p.stopsCount1}} <span class="text-xs font-normal text-emerald-200">محطة</span></div>
+                <div class="text-[10px] text-emerald-200/80 mt-0.5">${{p.stopsNote1}}</div>
               </div>
             </div>
 
-            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="p-2.5 rounded-xl bg-sky-100 text-sky-800 border border-sky-300">
+            <div class="bg-sky-950/60 border border-sky-500/40 rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="p-2.5 rounded-xl bg-sky-900/60 text-sky-300 border border-sky-500/30">
                 <i data-lucide="${{p.icon2}}" class="w-5 h-5"></i>
               </span>
               <div>
-                <div class="text-xs text-sky-800 font-bold">${{p.stopsType2}}</div>
-                <div class="text-xl font-black text-sky-950 font-mono mt-0.5">${{p.stopsCount2}} <span class="text-xs font-normal">محطة</span></div>
-                <div class="text-[10px] text-sky-700 mt-0.5">${{p.stopsNote2}}</div>
+                <div class="text-xs text-sky-300 font-bold">${{p.stopsType2}}</div>
+                <div class="text-xl font-black text-white font-mono mt-0.5">${{p.stopsCount2}} <span class="text-xs font-normal text-sky-200">محطة</span></div>
+                <div class="text-[10px] text-sky-200/80 mt-0.5">${{p.stopsNote2}}</div>
               </div>
             </div>
 
-            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5 flex items-center gap-3">
-              <span class="p-2.5 rounded-xl bg-amber-100 text-amber-800 border border-amber-300">
+            <div class="bg-amber-950/60 border border-amber-500/40 rounded-2xl p-3.5 flex items-center gap-3">
+              <span class="p-2.5 rounded-xl bg-amber-900/60 text-amber-300 border border-amber-500/30">
                 <i data-lucide="hourglass" class="w-5 h-5"></i>
               </span>
               <div>
-                <div class="text-xs text-amber-800 font-bold">إجمالي وقت الرحلة المشتركة</div>
-                <div class="text-base sm:text-lg font-black text-amber-950 font-mono mt-0.5">${{p.totalTripFormatted}}</div>
-                <div class="text-[10px] text-amber-700 mt-0.5">شاملاً الركوب والتبديل والوصول</div>
+                <div class="text-xs text-amber-300 font-bold">إجمالي وقت الرحلة المشتركة</div>
+                <div class="text-base sm:text-lg font-black text-amber-100 font-mono mt-0.5">${{p.totalTripFormatted}}</div>
+                <div class="text-[10px] text-amber-200/80 mt-0.5">شاملاً الركوب والتبديل والوصول</div>
               </div>
             </div>
           </div>
 
           <!-- Bottom Tip Box -->
-          <div class="mt-3 text-xs sm:text-sm leading-relaxed p-3.5 bg-slate-50 rounded-xl border border-slate-200 flex items-start gap-2.5 text-slate-800">
-            <i data-lucide="info" class="w-5 h-5 text-amber-600 flex-shrink-0 mt-0.5"></i>
+          <div class="mt-3 text-xs sm:text-sm leading-relaxed p-3.5 bg-slate-800/70 rounded-xl border border-slate-700 flex items-start gap-2.5 text-slate-200">
+            <i data-lucide="info" class="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5"></i>
             <div>
-              <span class="font-semibold text-slate-900">${{p.adviceText}}</span>
-              ${{p.nextTrain ? `<span class="block text-xs sm:text-sm text-slate-700 font-medium mt-1.5">💡 القطار البديل التالي يتحرك من رصيف عدلي منصور الساعة <strong>${{p.nextTrain.time12}}</strong>.</span>` : ''}}
+              <span class="font-semibold text-white">${{p.adviceText}}</span>
+              ${{p.nextTrain ? `<span class="block text-xs sm:text-sm text-slate-300 font-medium mt-1.5">💡 القطار البديل التالي يتحرك من رصيف عدلي منصور الساعة <strong class="text-amber-300">${{p.nextTrain.time12}}</strong>.</span>` : ''}}
             </div>
           </div>
 
           <!-- Watermark -->
-          <div class="mt-3 pt-2 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+          <div class="mt-3 pt-2 border-t border-slate-700/70 flex items-center justify-between text-[11px] text-slate-400">
             <span>شبكة النقل الذكية: قطار العاصمة ومترو الخط الثالث الأخضر</span>
-            <span class="font-mono">capitaltrain.tafawuq-edu.site</span>
+            <span class="font-mono text-emerald-400">capitaltrain.tafawuq-edu.site</span>
           </div>
         </div>
 
@@ -2367,11 +2372,11 @@ html_content = f'''<!DOCTYPE html>
       clone.style.zIndex = '-9999';
       clone.style.direction = 'rtl';
       clone.setAttribute('dir', 'rtl');
-      clone.style.backgroundColor = '#ffffff';
+      clone.style.backgroundColor = '#090d16';
       document.body.appendChild(clone);
 
       html2canvas(clone, {{
-        backgroundColor: '#ffffff',
+        backgroundColor: '#090d16',
         scale: 2,
         useCORS: true,
         width: 800
@@ -2631,8 +2636,13 @@ html_content = f'''<!DOCTYPE html>
               <div class="text-sm sm:text-base font-black text-white">
                 مسارك من <span class="text-sky-300">${{data.origin_name}}</span> إلى <span class="text-emerald-300">${{data.dest_name}}</span>
               </div>
-              <div class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">
-                الوصول المتوقع: <span class="font-mono font-black text-white">${{data.final_arrival}}</span>
+              <div class="flex items-center gap-2">
+                <div class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-950/70 text-emerald-300 border border-emerald-500/40">
+                  الوصول المتوقع: <span class="font-mono font-black text-white">${{data.final_arrival}}</span>
+                </div>
+                <button type="button" onclick="document.getElementById('u4-result').innerHTML=''" title="إغلاق النتيجة" class="px-2.5 py-1 rounded-xl bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white border border-slate-600 hover:border-rose-500 text-xs font-black transition cursor-pointer">
+                  ✕ إغلاق
+                </button>
               </div>
             </div>
 
