@@ -487,9 +487,7 @@ def calculate_smart_transfer_info(direction, start_id, dest_id, timing_mode="now
                 break
 
         if not best:
-            fb_tm = ready_mins + 4
-            best = {{"time": f"{{(fb_tm//60)%24:02d}}:{{fb_tm%60:02d}}", "diff": 4, "tm": fb_tm}}
-            nxt = {{"time": f"{{((fb_tm+12)//60)%24:02d}}:{{(fb_tm+12)%60:02d}}", "diff": 16, "tm": fb_tm + 12}}
+            return None
 
         leg2_ride = LRT_FROM_ADLY_MINS.get(lrt_dest_id, 20)
         final_arr_mins = best["tm"] + leg2_ride
@@ -554,9 +552,7 @@ def calculate_smart_transfer_info(direction, start_id, dest_id, timing_mode="now
                 break
 
         if not best:
-            fb_tm = ready_mins + 4
-            best = {{"time": f"{{(fb_tm//60)%24:02d}}:{{fb_tm%60:02d}}", "diff": 4, "tm": fb_tm}}
-            nxt = {{"time": f"{{((fb_tm+6)//60)%24:02d}}:{{(fb_tm+6)%60:02d}}", "diff": 10, "tm": fb_tm + 6}}
+            return None
 
         leg2_ride = METRO_TO_ADLY_MINS.get(metro_dest_id, 20)
         final_arr_mins = best["tm"] + leg2_ride
@@ -1264,6 +1260,7 @@ def main():
                         now_dt = get_cairo_now()
                         now_mins = now_dt.hour * 60 + now_dt.minute
 
+                        is_closed_now = any(s.get("nextServiceDay") for s in schedules)
                         deps = []
                         for s in schedules:
                             dep_raw = s.get("DepTime", "")
@@ -1271,19 +1268,22 @@ def main():
                             if ":" in hhmm:
                                 p = hhmm.split(":")
                                 tm = int(p[0]) * 60 + int(p[1])
-                                deps.append((hhmm, tm))
-
-                        if not deps:
-                            for i in range(5):
-                                dm = now_mins + 4 + i * 8
-                                hh = (dm // 60) % 24
-                                mm = dm % 60
-                                deps.append((f"{{hh:02d}}:{{mm:02d}}", dm))
+                                deps.append((hhmm, tm, bool(s.get("nextServiceDay"))))
 
                         kb_rows = []
-                        for idx, (hhmm, tm) in enumerate(deps[:5], 1):
+                        for idx, (hhmm, tm, is_nd) in enumerate(deps[:5], 1):
                             diff = tm - now_mins
-                            diff_str = "الآن" if diff <= 0 else f"خلال {{diff}} د"
+                            if diff < -720:
+                                diff += 1440
+                            if is_nd:
+                                h_w, m_w = max(0, diff) // 60, max(0, diff) % 60
+                                diff_str = f"أول تشغيل • بعد {{h_w}}س {{m_w}}د" if h_w > 0 else f"خلال {{diff}} د"
+                            elif diff <= 0:
+                                diff_str = "الآن"
+                            elif diff >= 60:
+                                diff_str = f"بعد {{diff // 60}}س {{diff % 60}}د"
+                            else:
+                                diff_str = f"خلال {{diff}} د"
                             time_12h = format_time_12h(hhmm)
                             btn_text = f"{{idx}} 🚆 رحلة: {{time_12h}} ({{diff_str}})"
                             kb_rows.append([{{
@@ -1297,10 +1297,12 @@ def main():
                         orig_title = "مترو الخط الثالث" if direction == "metro_to_lrt" else "قطار العاصمة"
                         dest_title = "قطار العاصمة" if direction == "metro_to_lrt" else "مترو الخط الثالث"
 
+                        closed_banner = "\\n🌙 <b>الخدمة متوقفة حالياً — هذه أول قطارات التشغيل الرسمي اليوم:</b>\\n" if is_closed_now else ""
                         prompt_msg = (
                             f"⚡ <b>حاسبة الربط الذكي واللحاق بالقطار:</b>\\n\\n"
                             f"🟢 <b>محطة الانطلاق:</b> {{orig_name}} ({{orig_title}})\\n"
-                            f"🔴 <b>محطة الوصول:</b> {{dest_name}} ({{dest_title}})\\n\\n"
+                            f"🔴 <b>محطة الوصول:</b> {{dest_name}} ({{dest_title}})\\n"
+                            f"{{closed_banner}}\\n"
                             f"👇 <b>اختر موعد تحرك رحلتك الأولى من محطة ({{orig_name}}):</b>"
                         )
                         send_or_edit_message(chat_id, prompt_msg, {{"inline_keyboard": kb_rows}}, msg_id)
@@ -1317,6 +1319,17 @@ def main():
                             custom_tm = f"{{(tm_int//60)%24:02d}}:{{tm_int%60:02d}}"
 
                         info = calculate_smart_transfer_info(direction, orig_id, dest_id, timing_mode="later" if custom_tm else "now", custom_time=custom_tm)
+                        if not info:
+                            send_or_edit_message(
+                                chat_id,
+                                "🌙 <b>الخدمة متوقفة حالياً أو لا توجد رحلة ربط متاحة في هذا التوقيت.</b>\\nيرجى اختيار موعد آخر أثناء ساعات التشغيل الرسمية (05:15 ص – 12:00 م).",
+                                {{"inline_keyboard": [
+                                    [{{"text": "🔄 اختيار موعد آخر", "callback_data": f"tf_dest:{{direction}}:{{orig_id}}:{{dest_id}}"}}],
+                                    [{{"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}}]
+                                ]}},
+                                msg_id
+                            )
+                            continue
 
                         now_dt = get_cairo_now()
                         now_mins = now_dt.hour * 60 + now_dt.minute
@@ -1401,6 +1414,17 @@ def main():
                         answer_callback(cq_id, text="جاري تجهيز صورة بطاقة الربط الذكي... ⏳")
 
                         info = calculate_smart_transfer_info(direction, orig_id, dest_id, timing_mode="later" if custom_tm else "now", custom_time=custom_tm)
+                        if not info:
+                            send_or_edit_message(
+                                chat_id,
+                                "🌙 <b>الخدمة متوقفة حالياً أو لا توجد رحلة ربط متاحة في هذا التوقيت.</b>\\nيرجى اختيار موعد آخر أثناء ساعات التشغيل الرسمية (05:15 ص – 12:00 م).",
+                                {{"inline_keyboard": [
+                                    [{{"text": "🔄 اختيار موعد آخر", "callback_data": f"tf_dest:{{direction}}:{{orig_id}}:{{dest_id}}"}}],
+                                    [{{"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}}]
+                                ]}},
+                                msg_id
+                            )
+                            continue
                         img_path = os.path.join(BASE_DIR, f"card_tf_{{chat_id}}_{{int(time.time())}}.png")
 
                         if render_smart_transfer_card_image(info, img_path):
@@ -1564,6 +1588,7 @@ def main():
                         now_dt = get_cairo_now()
                         now_mins = now_dt.hour * 60 + now_dt.minute
 
+                        is_closed_now = any(s.get("nextServiceDay") for s in schedules)
                         deps = []
                         for s in schedules:
                             dep_raw = s.get("DepTime", "")
@@ -1571,21 +1596,23 @@ def main():
                             if ":" in hhmm:
                                 p = hhmm.split(":")
                                 tm = int(p[0]) * 60 + int(p[1])
-                                deps.append((hhmm, tm))
-
-                        if not deps:
-                            interval = 6 if network == 'metro' else 15
-                            for i in range(5):
-                                dm = now_mins + 4 + i * interval
-                                hh = (dm // 60) % 24
-                                mm = dm % 60
-                                deps.append((f"{{hh:02d}}:{{mm:02d}}", dm))
+                                deps.append((hhmm, tm, bool(s.get("nextServiceDay"))))
 
                         kb_rows = []
                         net_ico = "🚇" if network == 'metro' else "🚆"
-                        for idx, (hhmm, tm) in enumerate(deps[:5], 1):
+                        for idx, (hhmm, tm, is_nd) in enumerate(deps[:5], 1):
                             diff = tm - now_mins
-                            diff_str = "الآن" if diff <= 0 else f"خلال {{diff}} د"
+                            if diff < -720:
+                                diff += 1440
+                            if is_nd:
+                                h_w, m_w = max(0, diff) // 60, max(0, diff) % 60
+                                diff_str = f"أول تشغيل • بعد {{h_w}}س {{m_w}}د" if h_w > 0 else f"خلال {{diff}} د"
+                            elif diff <= 0:
+                                diff_str = "الآن"
+                            elif diff >= 60:
+                                diff_str = f"بعد {{diff // 60}}س {{diff % 60}}د"
+                            else:
+                                diff_str = f"خلال {{diff}} د"
                             time_12h = format_time_12h(hhmm)
                             btn_text = f"{{idx}} {{net_ico}} قطار: {{time_12h}} ({{diff_str}})"
                             kb_rows.append([{{

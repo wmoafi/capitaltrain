@@ -1951,10 +1951,11 @@ html_content = f'''<!DOCTYPE html>
             const hhmm = depRaw.includes(" ") ? depRaw.split(" ")[1] : depRaw;
             if (hhmm.includes(":")) {{
               const [th, tm] = hhmm.split(':').map(Number);
-              const trainMins = th * 60 + tm;
+              let trainMins = th * 60 + tm;
+              if (s.nextServiceDay && trainMins < readyAtLrtPlatformMins) trainMins += 1440;
               const diff = trainMins - readyAtLrtPlatformMins;
               if (diff >= 0 && !bestTrain) {{
-                bestTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff }};
+                bestTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff, nextServiceDay: !!s.nextServiceDay }};
               }} else if (diff >= 0 && bestTrain && !nextTrain) {{
                 nextTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff }};
                 break;
@@ -1964,9 +1965,8 @@ html_content = f'''<!DOCTYPE html>
         }} catch(e) {{}}
 
         if (!bestTrain) {{
-          const fbMins = readyAtLrtPlatformMins + 7;
-          bestTrain = {{ time12: formatTimeFromMinutes(fbMins), trainMins: fbMins, diff: 7 }};
-          nextTrain = {{ time12: formatTimeFromMinutes(fbMins + 15), trainMins: fbMins + 15, diff: 22 }};
+          transferResultContainer.innerHTML = `<div class="p-5 bg-amber-50 border border-amber-300 rounded-2xl text-amber-900 text-xs font-bold text-center">🌙 الخدمة متوقفة حالياً أو لا توجد رحلة ربط متاحة في هذا التوقيت. يرجى اختيار وقت داخل ساعات التشغيل الرسمية (05:15 ص – 12:00 م).</div>`;
+          return;
         }}
 
         const lrtRideMins = LRT_FROM_ADLY_MINS[lrtDestId] ?? 20;
@@ -2089,10 +2089,11 @@ html_content = f'''<!DOCTYPE html>
             const hhmm = depRaw.includes(" ") ? depRaw.split(" ")[1] : depRaw;
             if (hhmm.includes(":")) {{
               const [th, tm] = hhmm.split(':').map(Number);
-              const trainMins = th * 60 + tm;
+              let trainMins = th * 60 + tm;
+              if (s.nextServiceDay && trainMins < readyAtMetroPlatformMins) trainMins += 1440;
               const diff = trainMins - readyAtMetroPlatformMins;
               if (diff >= 0 && !bestTrain) {{
-                bestTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff }};
+                bestTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff, nextServiceDay: !!s.nextServiceDay }};
               }} else if (diff >= 0 && bestTrain && !nextTrain) {{
                 nextTrain = {{ time12: formatTimeFromMinutes(trainMins), trainMins, diff }};
                 break;
@@ -2102,9 +2103,8 @@ html_content = f'''<!DOCTYPE html>
         }} catch(e) {{}}
 
         if (!bestTrain) {{
-          const fbMins = readyAtMetroPlatformMins + 4;
-          bestTrain = {{ time12: formatTimeFromMinutes(fbMins), trainMins: fbMins, diff: 4 }};
-          nextTrain = {{ time12: formatTimeFromMinutes(fbMins + 7), trainMins: fbMins + 7, diff: 11 }};
+          transferResultContainer.innerHTML = `<div class="p-5 bg-amber-50 border border-amber-300 rounded-2xl text-amber-900 text-xs font-bold text-center">🌙 الخدمة متوقفة حالياً أو لا توجد رحلة ربط متاحة في هذا التوقيت. يرجى اختيار وقت داخل ساعات التشغيل الرسمية (05:15 ص – 12:00 م).</div>`;
+          return;
         }}
 
         const metroRideMins = METRO_TO_ADLY_MINS[metroDestId] ?? 20;

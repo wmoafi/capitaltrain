@@ -105,6 +105,7 @@ def get_official_discovery_response(stop_id, date_str=None, time_str=None, nbtim
     except Exception:
         nb = 6
 
+    service_closed_lines = []
     items = {}
     for key, entries in profile_data.items():
         if key not in LINE_META:
@@ -134,6 +135,38 @@ def get_official_discovery_response(stop_id, date_str=None, time_str=None, nbtim
                 })
                 if len(picked) >= nb:
                     break
+
+        # If no trains remain for this service day (e.g. 01:00 - 05:15 AM closed hours),
+        # return the REAL first trains of the next service day instead of an empty list
+        # so clients never fall back to fake now+4 estimates.
+        if not picked:
+            service_closed_lines.append(key)
+            next_service_date = service_date + timedelta(days=1)
+            next_profile = _profile_for_date(next_service_date)
+            next_entries = (stop_data.get(next_profile) or stop_data.get("weekday") or {}).get(key, [])
+            next_sid = db.get("meta", {}).get("service_ids", {}).get(next_profile, f"official-{next_profile}")
+            sid = next_sid
+            for entry in next_entries[:nb]:
+                hhmm_store, dest = entry[0], entry[1]
+                mins = _parse_hhmm_to_mins(hhmm_store)
+                if mins >= 1440:
+                    disp_date = (next_service_date + timedelta(days=1)).strftime("%d/%m/%Y")
+                    disp_h = (mins // 60) % 24
+                else:
+                    disp_date = next_service_date.strftime("%d/%m/%Y")
+                    disp_h = mins // 60
+                disp_m = mins % 60
+                dep_str = f"{disp_date} {disp_h:02d}:{disp_m:02d}"
+                picked.append({
+                    "ServiceId": next_sid,
+                    "DepTime": dep_str,
+                    "ArrTime": dep_str,
+                    "tripHeadsign": dest,
+                    "to_stop_name": dest,
+                    "realTime": None,
+                    "nextServiceDay": True,
+                })
+
         items[key] = {
             "ShortName": meta["ShortName"],
             "LongName": meta["LongName"],
@@ -149,6 +182,8 @@ def get_official_discovery_response(stop_id, date_str=None, time_str=None, nbtim
             "results_date_time": now_cairo.strftime("%d-%m-%Y %H:%M:%S"),
             "source": "official_cache",
             "profile": profile,
+            "service_closed": len(service_closed_lines) > 0,
+            "closed_lines": service_closed_lines,
             "cache_updated_at": db.get("meta", {}).get("updated_at"),
         },
         "items": items,

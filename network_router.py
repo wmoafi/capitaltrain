@@ -490,13 +490,19 @@ def plan_journey(origin_ref, dest_ref, date_str=None, time_str=None):
     else:
         cur_mins = now_cairo.hour * 60 + now_cairo.minute
 
-    # Handle post-midnight queries as continuation of service day
-    if cur_mins < 4 * 60:
+    # Handle closed hours (01:00 - 05:15) honestly: snap to next morning's first trains
+    service_closed_now = False
+    if 1 * 60 <= cur_mins < 5 * 60 + 15:
+        service_closed_now = True
+    elif cur_mins < 1 * 60:
+        # 00:00 - 00:59 is late-night continuation of previous service day
         cur_mins += 24 * 60
 
     journey_start_mins = cur_mins
     enriched_legs = []
     warnings = []
+    if service_closed_now:
+        warnings.append("🌙 الخدمة متوقفة حالياً — تم حساب الرحلة على أول قطارات التشغيل اليوم (05:15 ص للمترو / 06:00 ص لقطار العاصمة).")
     metro_stops_total = 0
     lrt_stops_total = 0
 
@@ -536,16 +542,24 @@ def plan_journey(origin_ref, dest_ref, date_str=None, time_str=None):
                 if ":" in hhmm:
                     hp = hhmm.split(":")
                     tm = int(hp[0]) * 60 + int(hp[1])
-                    if tm < ready_mins - 120:
+                    if s.get("nextServiceDay"):
+                        # Train is next morning (e.g. 05:15 or 06:00)
+                        if tm < ready_mins:
+                            tm += 1440
+                    elif tm < ready_mins - 120:
                         tm += 1440
                     if tm >= ready_mins:
-                        parsed.append((tm, s.get("to_stop_name") or dir_label))
+                        parsed.append((tm, s.get("to_stop_name") or dir_label, bool(s.get("nextServiceDay"))))
             parsed.sort(key=lambda x: x[0])
             if parsed:
-                dep_mins, train_headsign = parsed[0]
+                dep_mins, train_headsign, is_next_day = parsed[0]
                 if len(parsed) > 1:
                     next_dep_mins = parsed[1][0]
                 schedule_source = "official_exact"
+                if is_next_day and not service_closed_now:
+                    warnings.append(
+                        f"🌙 لا توجد رحلات متبقية الآن على {meta['short']} من {from_name} — تم حساب أول قطار اليوم ({_format_12h(dep_mins)})."
+                    )
 
         if dep_mins is None:
             # Official headway-based calculation (Lines 1 & 2, or outside exact schedule cache)
@@ -553,15 +567,19 @@ def plan_journey(origin_ref, dest_ref, date_str=None, time_str=None):
             first_m = meta["first_dep_mins"]
             last_m = meta["last_dep_mins"]
             if ready_mins > last_m:
+                # Snap to next morning's first train instead of inventing fake late-night trains!
                 warnings.append(
-                    f"⚠️ تنبيه: وقت وصولك لمحطة {from_name} ({_format_12h(ready_mins)}) قد يتجاوز آخر قطار لـ {meta['short']} ({_format_12h(last_m)})."
+                    f"🌙 وقت وصولك لمحطة {from_name} ({_format_12h(ready_mins)}) بعد آخر قطار لـ {meta['short']} ({_format_12h(last_m)}) — أول قطار اليوم التالي الساعة {_format_12h(first_m)}."
                 )
-                dep_mins = ready_mins + headway
+                dep_mins = first_m + 1440
+                next_dep_mins = dep_mins + headway
             elif ready_mins < first_m:
-                warnings.append(
-                    f"ℹ️ أول قطار لـ {meta['short']} يتحرك الساعة {_format_12h(first_m)}."
-                )
+                if not service_closed_now:
+                    warnings.append(
+                        f"ℹ️ أول قطار لـ {meta['short']} يتحرك الساعة {_format_12h(first_m)}."
+                    )
                 dep_mins = first_m
+                next_dep_mins = dep_mins + headway
             else:
                 # Average half-headway wait (rounded nicely, min 1 min)
                 dep_mins = ready_mins + max(1, (headway + 1) // 2)
