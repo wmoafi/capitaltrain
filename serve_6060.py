@@ -109,6 +109,50 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(stats, ensure_ascii=False).encode("utf-8"))
             return
 
+        # 1b. Unified 4-Line Stations Catalog
+        if self.path.startswith("/api/stations"):
+            try:
+                import network_router
+                catalog = network_router.get_stations_catalog()
+                self.send_response(200)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(json.dumps(catalog, ensure_ascii=False).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+            return
+
+        # 1c. Unified 4-Line Journey Planner API
+        if self.path.startswith("/api/route"):
+            parsed = urllib.parse.urlparse(self.path)
+            q = urllib.parse.parse_qs(parsed.query)
+            origin = (q.get("from") or [""])[0]
+            dest = (q.get("to") or [""])[0]
+            date_str = (q.get("date") or [None])[0]
+            time_str = (q.get("time") or [None])[0]
+            record_stat_hit()
+            try:
+                import network_router
+                plan = network_router.plan_journey(origin, dest, date_str=date_str, time_str=time_str)
+                status = 400 if plan.get("error") else 200
+                self.send_response(status)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(json.dumps(plan, ensure_ascii=False).encode("utf-8"))
+            except Exception as e:
+                self.send_response(500)
+                self.send_header("Content-Type", "application/json; charset=utf-8")
+                self.send_header("Access-Control-Allow-Origin", "*")
+                self.end_headers()
+                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+            return
+
         # 2. Mobility Cairo API Proxy (with official schedule cache fallback if blocked)
         if self.path.startswith("/api/mobility"):
             parsed = urllib.parse.urlparse(self.path)

@@ -246,6 +246,63 @@ html_content = f'''<!DOCTYPE html>
       </div>
     </div>
 
+    <!-- Unified 4-Line Network Planner (LRT + Metro 1, 2, 3) -->
+    <div id="unified-4line-planner" class="bg-white dark:bg-slate-900 rounded-3xl p-5 sm:p-6 shadow-md border-2 border-indigo-200 dark:border-indigo-800/70 mb-6">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-4 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="p-2 rounded-xl bg-indigo-100 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300">
+              <i data-lucide="network" class="w-5 h-5"></i>
+            </span>
+            <span>مخطط الشبكة الموحدة (الـ 4 خطوط معاً)</span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+            اختر أي محطة من <strong>قطار العاصمة</strong> أو <strong>مترو الخط الأول والثاني والثالث</strong> لحساب المسار الأسرع، التحويلات، الأوقات والتذاكر الموحدة.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-bold">
+          <span class="px-2 py-1 rounded-lg bg-sky-100 text-sky-800 border border-sky-200">🚆 قطار العاصمة</span>
+          <span class="px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">🚇 الخط 3 الأخضر</span>
+          <span class="px-2 py-1 rounded-lg bg-blue-100 text-blue-800 border border-blue-200">🔵 الخط 1</span>
+          <span class="px-2 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-200">🔴 الخط 2</span>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+        <div class="md:col-span-4">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">🟢 من محطة (أي خط):</label>
+          <select id="u4-from" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-bold rounded-xl p-3 focus:ring-2 focus:ring-indigo-400 focus:outline-none"></select>
+        </div>
+        <div class="md:col-span-4">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">🔴 إلى محطة (أي خط):</label>
+          <select id="u4-to" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-bold rounded-xl p-3 focus:ring-2 focus:ring-indigo-400 focus:outline-none"></select>
+        </div>
+        <div class="md:col-span-2">
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">⏰ وقت التحرك:</label>
+          <input id="u4-time" type="time" class="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white text-sm font-bold font-mono rounded-xl p-2.5 focus:ring-2 focus:ring-indigo-400 focus:outline-none" />
+        </div>
+        <div class="md:col-span-2 flex gap-1.5">
+          <button id="u4-btn-swap" type="button" title="عكس المحطات" class="px-3 py-3 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-800 dark:text-white font-bold text-sm transition">
+            ⇄
+          </button>
+          <button id="u4-btn-calc" type="button" class="flex-1 py-3 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-black text-sm shadow-sm transition">
+            احسب
+          </button>
+        </div>
+      </div>
+
+      <!-- Quick Popular Multi-Line Presets -->
+      <div class="flex flex-wrap items-center gap-2 mt-3 text-[11px]">
+        <span class="text-slate-500 dark:text-slate-400 font-bold">مسارات سريعة:</span>
+        <button type="button" onclick="window.setU4Preset('lrt:139920','m1:M1_01')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold transition">الشروق ⬅️ حلوان</button>
+        <button type="button" onclick="window.setU4Preset('lrt:139920','m2:M2_01')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold transition">الشروق ⬅️ شبرا الخيمة</button>
+        <button type="button" onclick="window.setU4Preset('lrt:139885','m2:M2_20')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold transition">مدينة الفنون ⬅️ المنيب</button>
+        <button type="button" onclick="window.setU4Preset('m1:M1_01','lrt:139920')" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 font-bold transition">حلوان ⬅️ الشروق</button>
+      </div>
+
+      <div id="u4-result" class="mt-4"></div>
+    </div>
+
     <!-- Card 1: Station, Direction & Time Selection with PINNING -->
     <div class="bg-white dark:bg-slate-900 rounded-2xl p-5 shadow-sm border border-slate-200/80 dark:border-slate-800 transition-colors">
       <div class="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
@@ -2330,6 +2387,168 @@ html_content = f'''<!DOCTYPE html>
         alert("حدث خطأ أثناء تحميل الصورة");
       }});
     }};
+
+    // -------------------------------------------------------------
+    // UNIFIED 4-LINE NETWORK PLANNER (LRT + Metro Lines 1, 2, 3)
+    // -------------------------------------------------------------
+    const u4From = document.getElementById('u4-from');
+    const u4To = document.getElementById('u4-to');
+    const u4Time = document.getElementById('u4-time');
+    const u4Result = document.getElementById('u4-result');
+    const u4BtnCalc = document.getElementById('u4-btn-calc');
+    const u4BtnSwap = document.getElementById('u4-btn-swap');
+
+    async function initUnified4LinePlanner() {{
+      if (!u4From || !u4To) return;
+      const now = new Date();
+      u4Time.value = `${{String(now.getHours()).padStart(2,'0')}}:${{String(now.getMinutes()).padStart(2,'0')}}`;
+      try {{
+        const resp = await fetch('/api/stations');
+        const catalog = await resp.json();
+        const lineOrder = ['lrt', 'm3', 'm1', 'm2'];
+        const fillSelect = (sel) => {{
+          sel.innerHTML = '';
+          lineOrder.forEach(lineKey => {{
+            const meta = catalog.lines[lineKey];
+            const list = catalog.stations[lineKey] || [];
+            if (!meta || !list.length) return;
+            const grp = document.createElement('optgroup');
+            grp.label = `${{meta.icon}} ${{meta.name}}`;
+            list.forEach(st => {{
+              const label = st.interchange ? `${{st.name}} 🔄` : st.name;
+              grp.appendChild(new Option(label, st.id));
+            }});
+            sel.appendChild(grp);
+          }});
+        }};
+        fillSelect(u4From);
+        fillSelect(u4To);
+        u4From.value = 'lrt:139920'; // الشروق
+        u4To.value = 'm1:M1_01';     // حلوان
+      }} catch (e) {{
+        console.warn('Unified 4-line catalog load failed:', e);
+      }}
+    }}
+
+    window.setU4Preset = function(fromId, toId) {{
+      if (u4From && u4To) {{
+        u4From.value = fromId;
+        u4To.value = toId;
+        window.calculateU4Route();
+      }}
+    }};
+
+    window.calculateU4Route = async function() {{
+      if (!u4From || !u4To || !u4Result) return;
+      const fromVal = u4From.value;
+      const toVal = u4To.value;
+      const timeVal = u4Time.value || '';
+      const now = new Date();
+      const dateStr = `${{now.getFullYear()}}-${{String(now.getMonth()+1).padStart(2,'0')}}-${{String(now.getDate()).padStart(2,'0')}}`;
+
+      u4Result.innerHTML = `<div class="p-4 text-center text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-800 rounded-2xl border border-slate-200 dark:border-slate-700">⏳ جارٍ حساب أفضل مسار عبر الـ 4 خطوط…</div>`;
+
+      try {{
+        const url = `/api/route?from=${{encodeURIComponent(fromVal)}}&to=${{encodeURIComponent(toVal)}}&date=${{dateStr}}&time=${{encodeURIComponent(timeVal)}}`;
+        const resp = await fetch(url);
+        const data = await resp.json();
+
+        if (data.error) {{
+          u4Result.innerHTML = `<div class="p-4 text-center text-xs font-bold text-amber-800 bg-amber-50 border border-amber-300 rounded-2xl">⚠️ ${{data.error}}</div>`;
+          return;
+        }}
+
+        const warningsHtml = (data.warnings || []).map(w =>
+          `<div class="p-2.5 rounded-xl bg-amber-50 border border-amber-300 text-amber-900 text-xs font-bold">${{w}}</div>`
+        ).join('');
+
+        const legsHtml = (data.legs || []).map(leg => {{
+          const exactBadge = leg.schedule_source === 'official_exact'
+            ? `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">✓ ${{leg.source_label}}</span>`
+            : `<span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">ℹ️ ${{leg.source_label}}</span>`;
+
+          const txHtml = leg.transfer_at
+            ? `<div class="my-2 mr-4 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-bold flex items-center gap-2">
+                 <span>🔄 تبديل في محطة <strong>${{leg.transfer_at}}</strong> إلى <strong>${{leg.transfer_to_line_name}}</strong> (مشي وتبديل ~${{leg.transfer_after_mins}} د)</span>
+               </div>`
+            : '';
+
+          return `
+            <div class="rounded-2xl p-4 bg-slate-50 border border-slate-200 shadow-2xs" style="border-right: 5px solid ${{leg.line_color}};">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 font-black text-sm text-slate-900">
+                  <span>${{leg.line_icon}}</span>
+                  <span>${{leg.step}}. ${{leg.line_short}}</span>
+                  <span class="text-xs font-bold text-slate-500">(${{leg.direction_label}})</span>
+                </div>
+                ${{exactBadge}}
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-slate-700 mt-2 pt-2 border-t border-slate-200">
+                <div><span class="text-slate-500 block">🟢 القيام من <strong>${{leg.from_name}}</strong></span><span class="font-mono font-black text-base text-sky-700">${{leg.dep_time}}</span></div>
+                <div><span class="text-slate-500 block">🔴 الوصول إلى <strong>${{leg.to_name}}</strong></span><span class="font-mono font-black text-base text-emerald-700">${{leg.arr_time}}</span></div>
+                <div class="flex flex-col justify-center">
+                  <span>⏱️ زمن المرحلة: <strong>${{leg.ride_mins}} دقيقة</strong></span>
+                  <span>🚉 عدد المحطات: <strong>${{leg.stop_count}} محطة</strong></span>
+                  ${{leg.next_dep_time ? `<span class="text-[11px] text-slate-500">💡 القطار التالي: ${{leg.next_dep_time}}</span>` : ''}}
+                </div>
+              </div>
+            </div>
+            ${{txHtml}}
+          `;
+        }}).join('');
+
+        const fareParts = [];
+        if (data.fare.lrt_egp > 0) fareParts.push(`قطار العاصمة: ${{data.fare.lrt_egp}} ج`);
+        if (data.fare.metro_egp > 0) fareParts.push(`تذكرة المترو الموحدة: ${{data.fare.metro_egp}} ج`);
+
+        u4Result.innerHTML = `
+          <div dir="rtl" class="rounded-3xl p-4 sm:p-5 bg-white border-2 border-slate-200 shadow-lg text-slate-900 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200">
+              <div class="text-sm font-black">
+                مسارك من <span class="text-indigo-700">${{data.origin_name}}</span> إلى <span class="text-emerald-700">${{data.dest_name}}</span>
+              </div>
+              <div class="text-xs font-bold px-3 py-1 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200">
+                الوصول المتوقع: <span class="font-mono font-black">${{data.final_arrival}}</span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+              <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200">
+                <span class="block text-[10px] font-bold text-amber-800">إجمالي الزمن</span>
+                <span class="font-mono font-black text-base text-amber-950">${{data.total_mins}} د</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-sky-50 border border-sky-200">
+                <span class="block text-[10px] font-bold text-sky-800">إجمالي المحطات</span>
+                <span class="font-mono font-black text-base text-sky-950">${{data.total_stops}}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-indigo-50 border border-indigo-200">
+                <span class="block text-[10px] font-bold text-indigo-800">عدد التبديلات</span>
+                <span class="font-mono font-black text-base text-indigo-950">${{data.transfers_count}}</span>
+              </div>
+              <div class="p-2.5 rounded-xl bg-emerald-50 border border-emerald-200">
+                <span class="block text-[10px] font-bold text-emerald-800">إجمالي التذاكر</span>
+                <span class="font-mono font-black text-base text-emerald-950">${{data.fare.total_egp}} ج.م</span>
+              </div>
+            </div>
+            ${{fareParts.length ? `<div class="text-[11px] font-bold text-slate-600 text-center">🎫 تفاصيل التذاكر: ${{fareParts.join(' + ')}}</div>` : ''}}
+            ${{warningsHtml}}
+            <div class="space-y-2">${{legsHtml}}</div>
+          </div>
+        `;
+      }} catch (e) {{
+        console.error(e);
+        u4Result.innerHTML = `<div class="p-4 text-center text-xs font-bold text-rose-800 bg-rose-50 border border-rose-300 rounded-2xl">تعذر الاتصال بحاسبة الشبكة حالياً.</div>`;
+      }}
+    }};
+
+    if (u4BtnCalc) u4BtnCalc.addEventListener('click', window.calculateU4Route);
+    if (u4BtnSwap) u4BtnSwap.addEventListener('click', () => {{
+      const tmp = u4From.value;
+      u4From.value = u4To.value;
+      u4To.value = tmp;
+      window.calculateU4Route();
+    }});
+    initUnified4LinePlanner();
   </script>
 </body>
 </html>

@@ -86,9 +86,9 @@ METRO_STATIONS = [
     "order": 3,
     "pos": 2,
     "aliases": [
-      "عمر",
+      "ابن الخطاب",
       "عمر بن الخطاب",
-      "ابن الخطاب"
+      "عمر"
     ]
   },
   {
@@ -108,8 +108,8 @@ METRO_STATIONS = [
     "order": 5,
     "pos": 4,
     "aliases": [
-      "هشام بركات",
       "بركات",
+      "هشام بركات",
       "هشام"
     ]
   },
@@ -120,8 +120,8 @@ METRO_STATIONS = [
     "order": 6,
     "pos": 5,
     "aliases": [
-      "النزهة",
-      "النزهه"
+      "النزهه",
+      "النزهة"
     ]
   },
   {
@@ -131,9 +131,9 @@ METRO_STATIONS = [
     "order": 7,
     "pos": 6,
     "aliases": [
-      "الشمس",
+      "نادي الشمس",
       "نادى الشمس",
-      "نادي الشمس"
+      "الشمس"
     ]
   },
   {
@@ -143,8 +143,8 @@ METRO_STATIONS = [
     "order": 8,
     "pos": 7,
     "aliases": [
-      "الف مسكن",
       "المسكن",
+      "الف مسكن",
       "ألف مسكن"
     ]
   },
@@ -155,9 +155,9 @@ METRO_STATIONS = [
     "order": 9,
     "pos": 8,
     "aliases": [
-      "هليوبولس",
       "هليوبوليس",
-      "ميدان هليوبوليس"
+      "ميدان هليوبوليس",
+      "هليوبولس"
     ]
   },
   {
@@ -177,8 +177,8 @@ METRO_STATIONS = [
     "order": 11,
     "pos": 10,
     "aliases": [
-      "الأهرام",
-      "الاهرام"
+      "الاهرام",
+      "الأهرام"
     ]
   },
   {
@@ -188,8 +188,8 @@ METRO_STATIONS = [
     "order": 12,
     "pos": 11,
     "aliases": [
-      "بنات",
       "كليه البنات",
+      "بنات",
       "كلية البنات"
     ]
   },
@@ -211,9 +211,9 @@ METRO_STATIONS = [
     "order": 14,
     "pos": 13,
     "aliases": [
-      "أرض المعارض",
       "المعارض",
-      "ارض المعارض"
+      "ارض المعارض",
+      "أرض المعارض"
     ]
   },
   {
@@ -223,8 +223,8 @@ METRO_STATIONS = [
     "order": 15,
     "pos": 14,
     "aliases": [
-      "العباسيه",
-      "العباسية"
+      "العباسية",
+      "العباسيه"
     ]
   },
   {
@@ -234,8 +234,8 @@ METRO_STATIONS = [
     "order": 16,
     "pos": 15,
     "aliases": [
-      "باشا",
       "عبده",
+      "باشا",
       "عبده باشا"
     ]
   },
@@ -256,9 +256,9 @@ METRO_STATIONS = [
     "order": 18,
     "pos": 17,
     "aliases": [
-      "باب الشعريه",
+      "الشعرية",
       "باب الشعرية",
-      "الشعرية"
+      "باب الشعريه"
     ]
   },
   {
@@ -281,11 +281,11 @@ METRO_STATIONS = [
     "interchange": "الخط الأول (المرج - حلوان)",
     "pos": 19,
     "aliases": [
-      "جمال عبد الناصر",
-      "جمال عبدالناصر",
-      "عبدالناصر",
       "ناصر",
-      "عبد الناصر"
+      "جمال عبد الناصر",
+      "عبد الناصر",
+      "جمال عبدالناصر",
+      "عبدالناصر"
     ]
   },
   {
@@ -305,11 +305,11 @@ METRO_STATIONS = [
     "order": 22,
     "pos": 21,
     "aliases": [
-      "صفاء حجازي (الزمالك)",
       "زمالك",
-      "الزمالك",
       "صفاء",
-      "صفاء حجازي"
+      "صفاء حجازي",
+      "صفاء حجازي (الزمالك)",
+      "الزمالك"
     ]
   },
   {
@@ -320,8 +320,8 @@ METRO_STATIONS = [
     "interchange": "نقطة التفرع لفرعي روض الفرج وجامعة القاهرة",
     "pos": 22,
     "aliases": [
-      "الكيت كات",
-      "كيت كات"
+      "كيت كات",
+      "الكيت كات"
     ]
   },
   {
@@ -341,8 +341,8 @@ METRO_STATIONS = [
     "order": 25,
     "pos": 24,
     "aliases": [
-      "امبابه",
-      "إمبابة"
+      "إمبابة",
+      "امبابه"
     ]
   },
   {
@@ -362,9 +362,9 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 26,
     "aliases": [
+      "القوميه",
       "القومية العربية",
-      "القومية",
-      "القوميه"
+      "القومية"
     ]
   },
   {
@@ -376,8 +376,8 @@ METRO_STATIONS = [
     "pos": 27,
     "aliases": [
       "الدائري",
-      "الطريق الدائري",
-      "الدائرى"
+      "الدائرى",
+      "الطريق الدائري"
     ]
   },
   {
@@ -399,8 +399,8 @@ METRO_STATIONS = [
     "order": 24,
     "pos": 31,
     "aliases": [
-      "التوفيقية",
-      "التوفيقيه"
+      "التوفيقيه",
+      "التوفيقية"
     ]
   },
   {
@@ -423,8 +423,8 @@ METRO_STATIONS = [
     "aliases": [
       "جامعة الدول العربية",
       "جامعة الدول",
-      "الدول",
-      "جامعه الدول"
+      "جامعه الدول",
+      "الدول"
     ]
   },
   {
@@ -434,8 +434,8 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 34,
     "aliases": [
-      "بولاق الدكرور",
-      "بولاق"
+      "بولاق",
+      "بولاق الدكرور"
     ]
   },
   {
@@ -446,9 +446,9 @@ METRO_STATIONS = [
     "interchange": "الخط الثاني للمترو",
     "pos": 35,
     "aliases": [
-      "جامعة القاهرة",
+      "جامعه القاهره",
       "الجامعة",
-      "جامعه القاهره"
+      "جامعة القاهرة"
     ]
   }
 ]
@@ -1153,6 +1153,9 @@ def get_main_menu_keyboard():
     return {
         "inline_keyboard": [
             [
+                {"text": "🗺️ مخطط الـ 4 خطوط (LRT + مترو 1 و 2 و 3)", "callback_data": "u4_menu"}
+            ],
+            [
                 {"text": "⚡ حاسبة الربط الذكي (مترو ⇄ قطار العاصمة)", "callback_data": "transfer_direction_menu"}
             ],
             [
@@ -1382,6 +1385,125 @@ def main():
                             kb,
                             msg_id
                         )
+                        continue
+
+                    if data == "u4_menu":
+                        kb = {
+                            "inline_keyboard": [
+                                [{"text": "🚆 قطار العاصمة الكهربائي", "callback_data": "u4_ol:lrt"}],
+                                [{"text": "🚇 مترو الخط الثالث الأخضر", "callback_data": "u4_ol:m3"}],
+                                [{"text": "🔵 مترو الخط الأول (حلوان - المرج)", "callback_data": "u4_ol:m1"}],
+                                [{"text": "🔴 مترو الخط الثاني (شبرا - المنيب)", "callback_data": "u4_ol:m2"}],
+                                [{"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}]
+                            ]
+                        }
+                        send_or_edit_message(
+                            chat_id,
+                            "🗺️ <b>مخطط الشبكة الموحدة (الـ 4 خطوط):</b>\n\n🟢 <b>الخطوة 1:</b> اختر خط <b>محطة القيام</b>:",
+                            kb,
+                            msg_id
+                        )
+                        continue
+
+                    if data.startswith("u4_ol:"):
+                        ol = data.split(":")[1]
+                        import network_router
+                        cat = network_router.get_stations_catalog()
+                        st_list = cat["stations"].get(ol, [])
+                        line_name = cat["lines"].get(ol, {}).get("short", ol)
+                        rows = []
+                        temp = []
+                        for s in st_list:
+                            temp.append({"text": s["name"], "callback_data": f"u4_os:{ol}:{s['stop_id']}"})
+                            if len(temp) == 2:
+                                rows.append(temp)
+                                temp = []
+                        if temp:
+                            rows.append(temp)
+                        rows.append([{"text": "🔙 تغيير الخط", "callback_data": "u4_menu"}, {"text": "🏠 الرئيسية", "callback_data": "main_menu"}])
+                        send_or_edit_message(chat_id, f"🟢 <b>اختر محطة القيام ({line_name}):</b>", {"inline_keyboard": rows}, msg_id)
+                        continue
+
+                    if data.startswith("u4_os:"):
+                        parts = data.split(":")
+                        ol, osid = parts[1], parts[2]
+                        state["u4_orig"] = f"{ol}:{osid}"
+                        kb = {
+                            "inline_keyboard": [
+                                [{"text": "🚆 قطار العاصمة الكهربائي", "callback_data": "u4_dl:lrt"}],
+                                [{"text": "🚇 مترو الخط الثالث الأخضر", "callback_data": "u4_dl:m3"}],
+                                [{"text": "🔵 مترو الخط الأول (حلوان - المرج)", "callback_data": "u4_dl:m1"}],
+                                [{"text": "🔴 مترو الخط الثاني (شبرا - المنيب)", "callback_data": "u4_dl:m2"}],
+                                [{"text": "🔙 تغيير محطة القيام", "callback_data": f"u4_ol:{ol}"}, {"text": "🏠 الرئيسية", "callback_data": "main_menu"}]
+                            ]
+                        }
+                        send_or_edit_message(chat_id, "🔴 <b>الخطوة 2:</b> اختر خط <b>محطة الوصول</b>:", kb, msg_id)
+                        continue
+
+                    if data.startswith("u4_dl:"):
+                        dl = data.split(":")[1]
+                        import network_router
+                        cat = network_router.get_stations_catalog()
+                        st_list = cat["stations"].get(dl, [])
+                        line_name = cat["lines"].get(dl, {}).get("short", dl)
+                        rows = []
+                        temp = []
+                        for s in st_list:
+                            temp.append({"text": s["name"], "callback_data": f"u4_ds:{dl}:{s['stop_id']}"})
+                            if len(temp) == 2:
+                                rows.append(temp)
+                                temp = []
+                        if temp:
+                            rows.append(temp)
+                        rows.append([{"text": "🔙 تغيير خط الوصول", "callback_data": "u4_menu"}, {"text": "🏠 الرئيسية", "callback_data": "main_menu"}])
+                        send_or_edit_message(chat_id, f"🔴 <b>اختر محطة الوصول ({line_name}):</b>", {"inline_keyboard": rows}, msg_id)
+                        continue
+
+                    if data.startswith("u4_ds:"):
+                        parts = data.split(":")
+                        dl, dsid = parts[1], parts[2]
+                        orig_ref = state.get("u4_orig")
+                        dest_ref = f"{dl}:{dsid}"
+                        if not orig_ref:
+                            send_or_edit_message(chat_id, "⚠️ يرجى البدء باختيار محطة القيام أولاً.", get_main_menu_keyboard(), msg_id)
+                            continue
+                        import network_router
+                        now_dt = get_cairo_now()
+                        plan = network_router.plan_journey(orig_ref, dest_ref, date_str=now_dt.strftime("%Y-%m-%d"), time_str=now_dt.strftime("%H:%M"))
+                        if plan.get("error"):
+                            send_or_edit_message(chat_id, f"⚠️ {plan['error']}", get_main_menu_keyboard(), msg_id)
+                            continue
+                        lines_txt = [
+                            f"🗺️ <b>مسارك عبر الشبكة الموحدة (الـ 4 خطوط):</b>",
+                            f"🟢 من: <b>{plan['origin_name']}</b> | 🔴 إلى: <b>{plan['dest_name']}</b>",
+                            f"⏱️ إجمالي الزمن: <b>{plan['total_mins']} دقيقة</b> | 🏁 الوصول المتوقع: <b>{plan['final_arrival']}</b>",
+                            f"🚉 المحطات: <b>{plan['total_stops']}</b> | 🔄 التبديلات: <b>{plan['transfers_count']}</b>",
+                            f"🎫 إجمالي التذاكر: <b>{plan['fare']['total_egp']} ج.م</b>",
+                            "────────────────────"
+                        ]
+                        for leg in plan["legs"]:
+                            tag = "✓ جدول رسمي" if leg["schedule_source"] == "official_exact" else f"ℹ️ تقاطر ~{leg['source_label'].split('~')[-1].rstrip(')')}"
+                            lines_txt.append(
+                                f"{leg['line_icon']} <b>{leg['step']}. {leg['line_short']}</b> ({leg['direction_label']})\n"
+                                f"   من <b>{leg['from_name']}</b> ({leg['dep_time']}) ⬅️ <b>{leg['to_name']}</b> ({leg['arr_time']})\n"
+                                f"   {leg['stop_count']} محطة • {leg['ride_mins']} د • <i>{tag}</i>"
+                            )
+                            if leg.get("transfer_at"):
+                                lines_txt.append(f"   🔄 <i>تبديل في {leg['transfer_at']} إلى {leg['transfer_to_line_name']} (~{leg['transfer_after_mins']} د)</i>")
+                        for w in plan.get("warnings", []):
+                            lines_txt.append(f"\n{w}")
+                        res_msg = "\n".join(lines_txt)
+                        share_plain = re.sub(r"<[^>]+>", "", res_msg) + f"\n🌐 {WEB_URL}"
+                        wa_url = f"https://api.whatsapp.com/send?text={urllib.parse.quote(share_plain)}"
+                        tg_url = f"https://t.me/share/url?url={urllib.parse.quote(WEB_URL)}&text={urllib.parse.quote(share_plain)}"
+                        kb = {
+                            "inline_keyboard": [
+                                [{"text": "📲 مشاركة واتساب", "url": wa_url}, {"text": "📤 مشاركة تليجرام", "url": tg_url}],
+                                [{"text": "🔄 رحلة جديدة (4 خطوط)", "callback_data": "u4_menu"}, {"text": "🌐 فتح الموقع", "url": WEB_URL}],
+                                [{"text": "🏠 القائمة الرئيسية", "callback_data": "main_menu"}]
+                            ]
+                        }
+                        send_or_edit_message(chat_id, res_msg, kb, msg_id)
                         continue
 
                     if data.startswith("tf_dir:"):
