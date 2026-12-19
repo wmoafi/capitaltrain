@@ -109,12 +109,13 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(json.dumps(stats, ensure_ascii=False).encode("utf-8"))
             return
 
-        # 2. Mobility Cairo API Proxy
+        # 2. Mobility Cairo API Proxy (with official schedule cache fallback if blocked)
         if self.path.startswith("/api/mobility"):
             parsed = urllib.parse.urlparse(self.path)
             query = parsed.query
+            qparams = urllib.parse.parse_qs(query)
             target_url = f"https://www.mobilitycairo.com/ar/pthv/get/stop-stoptimes-discovery?{query}"
-            
+
             # Record stat hit
             record_stat_hit()
 
@@ -123,22 +124,50 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
                     target_url,
                     headers={
                         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                        "Accept": "application/json, text/plain, */*"
+                        "Accept": "application/json, text/plain, */*",
+                        "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+                        "Referer": "https://www.mobilitycairo.com/ar"
                     }
                 )
-                with urllib.request.urlopen(req, timeout=10) as response:
+                with urllib.request.urlopen(req, timeout=8) as response:
                     data = response.read()
+                    if data and data.strip() != b"false":
+                        self.send_response(200)
+                        self.send_header("Content-Type", "application/json; charset=utf-8")
+                        self.send_header("Access-Control-Allow-Origin", "*")
+                        self.send_header("X-Schedule-Source", "live")
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
+            except Exception as live_err:
+                print(f"[Mobility Proxy] Live fetch failed ({live_err}), using official cache fallback...", flush=True)
+
+            # Fallback to exact official timetable snapshot (schedules_official.json)
+            try:
+                import official_schedule_provider
+                stop_id = (qparams.get("stop") or [""])[0]
+                date_str = (qparams.get("date") or [None])[0]
+                time_str = (qparams.get("heure") or [None])[0]
+                nbtimes = (qparams.get("nbtimes") or ["6"])[0]
+                cached = official_schedule_provider.get_official_discovery_response(
+                    stop_id, date_str=date_str, time_str=time_str, nbtimes=nbtimes
+                )
+                if cached:
                     self.send_response(200)
                     self.send_header("Content-Type", "application/json; charset=utf-8")
                     self.send_header("Access-Control-Allow-Origin", "*")
+                    self.send_header("X-Schedule-Source", "official_cache")
                     self.end_headers()
-                    self.wfile.write(data)
-            except Exception as e:
-                self.send_response(500)
-                self.send_header("Content-Type", "application/json; charset=utf-8")
-                self.send_header("Access-Control-Allow-Origin", "*")
-                self.end_headers()
-                self.wfile.write(json.dumps({"error": str(e)}).encode("utf-8"))
+                    self.wfile.write(json.dumps(cached, ensure_ascii=False).encode("utf-8"))
+                    return
+            except Exception as cache_err:
+                print(f"[Mobility Proxy] Cache fallback failed: {cache_err}", flush=True)
+
+            self.send_response(500)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Access-Control-Allow-Origin", "*")
+            self.end_headers()
+            self.wfile.write(json.dumps({"error": "Both live feed and official cache unavailable"}).encode("utf-8"))
             return
             
         super().do_GET()

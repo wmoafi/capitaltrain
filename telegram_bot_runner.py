@@ -63,8 +63,8 @@ METRO_STATIONS = [
     "interchange": "LRT + قطار السويس + السوبرجيت",
     "pos": 0,
     "aliases": [
-      "عدلي منصور",
       "عدلي",
+      "عدلي منصور",
       "عدلى",
       "منصور"
     ]
@@ -108,9 +108,9 @@ METRO_STATIONS = [
     "order": 5,
     "pos": 4,
     "aliases": [
+      "هشام بركات",
       "بركات",
-      "هشام",
-      "هشام بركات"
+      "هشام"
     ]
   },
   {
@@ -120,8 +120,8 @@ METRO_STATIONS = [
     "order": 6,
     "pos": 5,
     "aliases": [
-      "النزهه",
-      "النزهة"
+      "النزهة",
+      "النزهه"
     ]
   },
   {
@@ -131,9 +131,9 @@ METRO_STATIONS = [
     "order": 7,
     "pos": 6,
     "aliases": [
-      "نادي الشمس",
       "الشمس",
-      "نادى الشمس"
+      "نادى الشمس",
+      "نادي الشمس"
     ]
   },
   {
@@ -143,9 +143,9 @@ METRO_STATIONS = [
     "order": 8,
     "pos": 7,
     "aliases": [
-      "ألف مسكن",
       "الف مسكن",
-      "المسكن"
+      "المسكن",
+      "ألف مسكن"
     ]
   },
   {
@@ -177,8 +177,8 @@ METRO_STATIONS = [
     "order": 11,
     "pos": 10,
     "aliases": [
-      "الاهرام",
-      "الأهرام"
+      "الأهرام",
+      "الاهرام"
     ]
   },
   {
@@ -188,9 +188,9 @@ METRO_STATIONS = [
     "order": 12,
     "pos": 11,
     "aliases": [
-      "كلية البنات",
+      "بنات",
       "كليه البنات",
-      "بنات"
+      "كلية البنات"
     ]
   },
   {
@@ -211,9 +211,9 @@ METRO_STATIONS = [
     "order": 14,
     "pos": 13,
     "aliases": [
+      "أرض المعارض",
       "المعارض",
-      "ارض المعارض",
-      "أرض المعارض"
+      "ارض المعارض"
     ]
   },
   {
@@ -223,8 +223,8 @@ METRO_STATIONS = [
     "order": 15,
     "pos": 14,
     "aliases": [
-      "العباسية",
-      "العباسيه"
+      "العباسيه",
+      "العباسية"
     ]
   },
   {
@@ -234,9 +234,9 @@ METRO_STATIONS = [
     "order": 16,
     "pos": 15,
     "aliases": [
-      "عبده باشا",
+      "باشا",
       "عبده",
-      "باشا"
+      "عبده باشا"
     ]
   },
   {
@@ -256,9 +256,9 @@ METRO_STATIONS = [
     "order": 18,
     "pos": 17,
     "aliases": [
-      "الشعرية",
+      "باب الشعريه",
       "باب الشعرية",
-      "باب الشعريه"
+      "الشعرية"
     ]
   },
   {
@@ -269,8 +269,8 @@ METRO_STATIONS = [
     "interchange": "الخط الثاني (شبرا - المنيب)",
     "pos": 18,
     "aliases": [
-      "العتبة",
-      "العتبه"
+      "العتبه",
+      "العتبة"
     ]
   },
   {
@@ -282,10 +282,10 @@ METRO_STATIONS = [
     "pos": 19,
     "aliases": [
       "جمال عبد الناصر",
-      "عبد الناصر",
       "جمال عبدالناصر",
+      "عبدالناصر",
       "ناصر",
-      "عبدالناصر"
+      "عبد الناصر"
     ]
   },
   {
@@ -305,11 +305,11 @@ METRO_STATIONS = [
     "order": 22,
     "pos": 21,
     "aliases": [
-      "صفاء",
-      "الزمالك",
+      "صفاء حجازي (الزمالك)",
       "زمالك",
-      "صفاء حجازي",
-      "صفاء حجازي (الزمالك)"
+      "الزمالك",
+      "صفاء",
+      "صفاء حجازي"
     ]
   },
   {
@@ -320,8 +320,8 @@ METRO_STATIONS = [
     "interchange": "نقطة التفرع لفرعي روض الفرج وجامعة القاهرة",
     "pos": 22,
     "aliases": [
-      "كيت كات",
-      "الكيت كات"
+      "الكيت كات",
+      "كيت كات"
     ]
   },
   {
@@ -341,8 +341,8 @@ METRO_STATIONS = [
     "order": 25,
     "pos": 24,
     "aliases": [
-      "إمبابة",
-      "امبابه"
+      "امبابه",
+      "إمبابة"
     ]
   },
   {
@@ -362,9 +362,9 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 26,
     "aliases": [
-      "القوميه",
       "القومية العربية",
-      "القومية"
+      "القومية",
+      "القوميه"
     ]
   },
   {
@@ -375,9 +375,9 @@ METRO_STATIONS = [
     "interchange": "الأتوبيس الترددي BRT",
     "pos": 27,
     "aliases": [
-      "الدائرى",
       "الدائري",
-      "الطريق الدائري"
+      "الطريق الدائري",
+      "الدائرى"
     ]
   },
   {
@@ -387,8 +387,8 @@ METRO_STATIONS = [
     "order": 29,
     "pos": 28,
     "aliases": [
-      "روض الفرج",
       "الفرّاج",
+      "روض الفرج",
       "محور روض الفرج"
     ]
   },
@@ -421,10 +421,10 @@ METRO_STATIONS = [
     "order": 26,
     "pos": 33,
     "aliases": [
-      "الدول",
-      "جامعه الدول",
+      "جامعة الدول العربية",
       "جامعة الدول",
-      "جامعة الدول العربية"
+      "الدول",
+      "جامعه الدول"
     ]
   },
   {
@@ -434,8 +434,8 @@ METRO_STATIONS = [
     "order": 27,
     "pos": 34,
     "aliases": [
-      "بولاق",
-      "بولاق الدكرور"
+      "بولاق الدكرور",
+      "بولاق"
     ]
   },
   {
@@ -1045,31 +1045,45 @@ def fetch_live_schedule_from_mobility_cairo(stop_id, direction_code, network='lr
     req = urllib.request.Request(
         url,
         headers={
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)",
-            "Accept": "application/json"
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "application/json, text/plain, */*",
+            "Accept-Language": "ar,en-US;q=0.9,en;q=0.8",
+            "Referer": "https://www.mobilitycairo.com/ar"
         }
     )
 
     prefix = "L3-57" if network == 'metro' else "LRT-14"
 
     try:
-        with urllib.request.urlopen(req, timeout=10) as resp:
+        with urllib.request.urlopen(req, timeout=8) as resp:
             raw = resp.read().decode("utf-8")
-            if raw == "false":
-                return []
-            data = json.loads(raw)
-            items = data.get("items", {})
+            if raw and raw.strip() != "false":
+                data = json.loads(raw)
+                items = data.get("items", {})
 
-            target_key = f"{prefix}_{direction_code}"
-            if target_key in items:
-                return items[target_key].get("Schedule", [])
+                target_key = f"{prefix}_{direction_code}"
+                if target_key in items:
+                    sched = items[target_key].get("Schedule", [])
+                    if sched:
+                        return sched
 
-            for k, v in items.items():
-                if k.startswith(prefix) and str(v.get("Direction")) == str(direction_code):
-                    return v.get("Schedule", [])
-            return []
+                for k, v in items.items():
+                    if k.startswith(prefix) and str(v.get("Direction")) == str(direction_code):
+                        sched = v.get("Schedule", [])
+                        if sched:
+                            return sched
     except Exception as e:
-        print(f"API Error: {e}", flush=True)
+        print(f"API Error: {e} -> falling back to official cache", flush=True)
+
+    # Exact fallback to official timetable snapshot (schedules_official.json)
+    try:
+        import official_schedule_provider
+        return official_schedule_provider.get_official_schedule_list(
+            stop_id, direction_code, network=network,
+            date_str=date_str, time_str=time_str, nbtimes=6
+        )
+    except Exception as ce:
+        print(f"Official cache fallback error: {ce}", flush=True)
         return []
 
 def format_station_result(station_id, direction_code, deduced_dest=None, custom_dir_label=None, network='lrt'):
